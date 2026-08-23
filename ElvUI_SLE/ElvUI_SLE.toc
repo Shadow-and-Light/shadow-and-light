@@ -7,7 +7,7 @@
 ## RequiredDeps: ElvUI
 ## OptionalDeps: AddonSkins, BigWigs, Clique
 ## DefaultState: Enabled
-## X-ElvVersion: 14.07
+## X-ElvVersion: 15.25
 ## X-Curse-Project-ID: 39618
 ## X-Wago-ID: 7x61q261
 ## SavedVariables: SL_ArmoryDB
