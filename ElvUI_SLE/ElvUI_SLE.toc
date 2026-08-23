@@ -16,7 +16,7 @@
 Libraries\Retail\Load_Retail.xml
 Libraries\Core\Load_Core.xml
 
-locales\load_locales.xml
+Locales\Load_Locales.xml
 media\load_media.xml
 core\load_core.xml
 defaults\load_defaults.xml
