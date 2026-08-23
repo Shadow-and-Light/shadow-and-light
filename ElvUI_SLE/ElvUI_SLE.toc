@@ -10,7 +10,7 @@
 ## X-ElvVersion: 14.07
 ## X-Curse-Project-ID: 39618
 ## X-Wago-ID: 7x61q261
-## SavedVariables: SLE_ArmoryDB
+## SavedVariables: SL_ArmoryDB
 ## IconTexture: Interface\AddOns\ElvUI_SLE\media\textures\chat\Logo
 
 Libraries\Retail\Load_Retail.xml

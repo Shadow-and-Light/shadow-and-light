@@ -66,8 +66,8 @@ local function configTable()
 						order = 3,
 						desc = '',
 						func = function()
-							if EnchantStringName ~= '' and not SLE_ArmoryDB.EnchantString[EnchantStringName] then
-								SLE_ArmoryDB.EnchantString[EnchantStringName] = {}
+							if EnchantStringName ~= '' and not SL_ArmoryDB.EnchantString[EnchantStringName] then
+								SL_ArmoryDB.EnchantString[EnchantStringName] = {}
 								SelectedEnchantString = EnchantStringName
 								E.Options.args.sle.args.modules.args.armory.args.enchantString.args.ConfigSpace.args.StringGroup.name = L["List of Strings"]..':  '..SelectedEnchantString
 								EnchantStringName = ''
@@ -89,7 +89,7 @@ local function configTable()
 						values = function()
 							local List = {}
 							List[''] = NONE
-							for Name, _ in pairs(SLE_ArmoryDB.EnchantString) do
+							for Name, _ in pairs(SL_ArmoryDB.EnchantString) do
 								List[Name] = Name
 							end
 							if not SelectedEnchantString then
@@ -109,9 +109,9 @@ local function configTable()
 							return SelectedEnchantString == ''
 						end,
 						disabled = function() return (E.db.sle.armory.enchantString.enable == false or E.db.sle.armory.enchantString.replacement == false) or (E.db.sle.armory.character.enable == false and E.db.sle.armory.inspect.enable == false) end,
-						get = function(info) return SLE_ArmoryDB.EnchantString[SelectedEnchantString][(info[#info])] end,
+						get = function(info) return SL_ArmoryDB.EnchantString[SelectedEnchantString][(info[#info])] end,
 						set = function(info, value)
-							SLE_ArmoryDB.EnchantString[SelectedEnchantString][(info[#info])] = value
+							SL_ArmoryDB.EnchantString[SelectedEnchantString][(info[#info])] = value
 							Armory:UpdateInspectInfo()
 							Armory:UpdateCharacterInfo()
 						end,
@@ -136,8 +136,8 @@ local function configTable()
 								order = 8,
 								desc = '',
 								func = function()
-									if SLE_ArmoryDB.EnchantString[SelectedEnchantString] then
-										SLE_ArmoryDB.EnchantString[SelectedEnchantString] = nil
+									if SL_ArmoryDB.EnchantString[SelectedEnchantString] then
+										SL_ArmoryDB.EnchantString[SelectedEnchantString] = nil
 										SelectedEnchantString = ''
 										Armory:UpdateInspectInfo()
 										Armory:UpdateCharacterInfo()
