@@ -5,7 +5,7 @@
 ## Notes: Plugin-edit for |cff1784d1ElvUI|r adding additional features.
 ## Notes-ruRU: Плагин-редакция для |cff1784d1ElvUI|r, добавляющий новые функции.
 ## RequiredDeps: ElvUI
-## OptionalDeps: AddonSkins, BigWigs, Clique, Hermes, xCT+
+## OptionalDeps: AddonSkins, BigWigs, Clique
 ## DefaultState: Enabled
 ## X-ElvVersion: 14.07
 ## X-Curse-Project-ID: 39618
