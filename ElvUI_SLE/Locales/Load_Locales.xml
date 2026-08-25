@@ -1,0 +1,7 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+	<Script file="enUS.lua"/>
+	<Script file="frFR.lua"/>
+	<Script file="deDE.lua"/>
+	<Script file="koKR.lua"/>
+	<Script file="ruRU.lua"/>
+</Ui>
