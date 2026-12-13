@@ -1,0 +1,54 @@
+name: Development Builds
+
+on:
+  push:
+    branches:
+      - '**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: development-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    env:
+      CF_API_TOKEN: ${{ secrets.CF_API_TOKEN || secrets.CF_API_KEY }}
+      WAGO_API_TOKEN: ${{ secrets.WAGO_API_TOKEN }}
+      DISCORD_COMMITS_WEBHOOK: ${{ secrets.DISCORD_COMMITS_WEBHOOK }}
+      DISCORD_COMMITS_FORMAT: ${{ vars.DISCORD_COMMITS_FORMAT || 'v2' }}
+    steps:
+      - name: Checkout full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generate development notes
+        run: |
+          mkdir -p .release
+          python3 .github/scripts/changelog.py --output .release/CHANGELOG.md
+
+      - name: Package development build
+        uses: BigWigsMods/packager@master
+        with:
+          args: -d -n "{package-name}-{project-version}:{package-name}-{project-version}"
+
+      - name: Save packages and changelog
+        uses: actions/upload-artifact@v4
+        with:
+          name: development-${{ github.sha }}
+          path: |
+            .release/*.zip
+            .release/CHANGELOG.md
+          include-hidden-files: true
+          if-no-files-found: error
+
+      - name: Notify development commits
+        if: ${{ env.DISCORD_COMMITS_WEBHOOK != '' }}
+        run: python3 .github/scripts/announce_commits.py --addon-name "Shadow & Light"
