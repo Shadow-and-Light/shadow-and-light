@@ -1,4 +1,8 @@
-"""Send bounded Discord push notifications using only the Python standard library."""
+"""Send bounded Discord push notifications using only the Python standard library.
+
+DISCORD_COMMITS_WEBHOOK accepts one URL or newline/comma-separated URLs.
+Resume a partial multi-destination delivery with --destination N --start-part M.
+"""
 
 import argparse
 import json
@@ -133,6 +137,29 @@ def webhook_url(value, components):
     return urlunsplit((parsed.scheme, parsed.netloc, parsed.path, urlencode(query), ""))
 
 
+def parse_webhooks(value):
+    if not isinstance(value, str):
+        raise ValueError("DISCORD_COMMITS_WEBHOOK must contain at least one Discord webhook URL.")
+    webhooks, seen = [], set()
+    entries = [entry.strip() for entry in re.split(r"[\r\n,]+", value) if entry.strip()]
+    if not entries:
+        raise ValueError("DISCORD_COMMITS_WEBHOOK must contain at least one Discord webhook URL.")
+    for number, entry in enumerate(entries, 1):
+        try:
+            parsed = urlsplit(webhook_url(entry, False))
+            query = dict(parse_qsl(parsed.query))
+            # Delivery controls depend on the payload, not the destination identity.
+            query.pop("with_components", None)
+            normalized = urlunsplit((parsed.scheme, parsed.netloc, parsed.path,
+                                     urlencode(sorted(query.items())), ""))
+        except ValueError:
+            raise ValueError(f"Webhook entry {number} must be a Discord webhook URL without /github.") from None
+        if normalized not in seen:
+            seen.add(normalized)
+            webhooks.append(normalized)
+    return webhooks
+
+
 def retry_delay(error):
     try:
         body = json.loads(error.read())
@@ -169,23 +196,48 @@ def post_webhook(webhook, payload, sleep=time.sleep):
             raise RuntimeError("Discord response could not confirm delivery; check channel before retrying this part.") from None
 
 
-def send_payloads(payloads, webhook, start_part=1, post=post_webhook):
+def send_payloads(payloads, webhook, start_part=1, post=post_webhook, destination=None):
     if start_part < 1 or start_part > max(1, len(payloads)):
         raise ValueError("Start part must identify an existing notification part.")
     sent = []
+    prefix = f"Destination {destination}: " if destination is not None else ""
     for index in range(start_part - 1, len(payloads)):
         try:
             message_id = post(webhook, payloads[index])
         except (RuntimeError, ValueError) as error:
-            raise RuntimeError(f"Part {index + 1}/{len(payloads)} failed after {len(sent)} sent this attempt: {error} "
-                               f"Resume with --start-part {index + 1} using the same push event; do not resend successful parts.") from None
+            resume = f"--start-part {index + 1}"
+            if destination is not None:
+                resume = f"--destination {destination} " + resume
+            raise RuntimeError(f"{prefix}Part {index + 1}/{len(payloads)} failed after {len(sent)} sent this attempt: {error} "
+                               f"Resume with {resume} using the same push event; do not resend successful parts.") from None
         sent.append(message_id)
-        line = f"Commit notification part {index + 1}/{len(payloads)} sent: message {message_id}."
+        line = f"{prefix}Commit notification part {index + 1}/{len(payloads)} sent: message {message_id}."
         print(line)
         summary = os.environ.get("GITHUB_STEP_SUMMARY")
         if summary:
             with open(summary, "a", encoding="utf-8") as handle:
                 handle.write(line + "\n\n")
+    return sent
+
+
+def send_destinations(payloads, webhook_value, start_part=1, destination=None, post=post_webhook):
+    # Validate the entire configuration before the first network request.
+    webhooks = parse_webhooks(webhook_value)
+    if start_part < 1 or start_part > max(1, len(payloads)):
+        raise ValueError("Start part must identify an existing notification part.")
+    if destination is not None and not 1 <= destination <= len(webhooks):
+        raise ValueError("Destination must identify an existing webhook in the configured order.")
+    if len(webhooks) > 1 and start_part != 1 and destination is None:
+        raise ValueError("With multiple webhooks, resume using --destination N and --start-part M.")
+    targets = [(destination, webhooks[destination - 1])] if destination is not None else list(enumerate(webhooks, 1))
+    sent, failures = {}, []
+    for number, webhook in targets:
+        try:
+            sent[number] = send_payloads(payloads, webhook, start_part, post=post, destination=number)
+        except (RuntimeError, ValueError) as error:
+            failures.append(str(error))
+    if failures:
+        raise RuntimeError(f"{len(failures)} webhook destination(s) failed. " + " ".join(failures)) from None
     return sent
 
 
@@ -195,6 +247,7 @@ def main():
     parser.add_argument("--addon-name", default=os.environ.get("GITHUB_REPOSITORY", "Addon").split("/")[-1])
     parser.add_argument("--format", choices=("v2", "embed"), default=os.environ.get("DISCORD_COMMITS_FORMAT", "v2"))
     parser.add_argument("--start-part", type=int, default=1)
+    parser.add_argument("--destination", type=int, help="Send only to this 1-based destination after deduplication; use with --start-part to resume.")
     parser.add_argument("--dry-run", action="store_true", help="Print payloads without network requests or secrets.")
     args = parser.parse_args()
     if not args.event:
@@ -214,7 +267,7 @@ def main():
         webhook = os.environ.get("DISCORD_COMMITS_WEBHOOK")
         if not webhook:
             raise ValueError("DISCORD_COMMITS_WEBHOOK is required unless using --dry-run.")
-        send_payloads(payloads, webhook, args.start_part)
+        send_destinations(payloads, webhook, args.start_part, args.destination)
     except (RuntimeError, ValueError, KeyError, OSError) as error:
         # Input failures are generic; filesystem errors must not reveal credentials either.
         if isinstance(error, (KeyError, OSError)):
