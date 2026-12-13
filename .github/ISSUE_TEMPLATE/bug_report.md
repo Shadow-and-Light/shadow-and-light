@@ -15,6 +15,12 @@ labels: ":bug: Bug"
 **ElvUI Version**
 <!--- Provide the version number here (the actual number, do not say "latest") -->
 
+**WoW Client and Build**
+<!--- Retail, Classic Era, TBC, Wrath Titan, Mists, or Forever; include GetBuildInfo() output. -->
+
+**Rebuild Settings**
+<!--- Confirm ElvUI_ShadowLight is enabled and the old ElvUI_SLE addon is disabled. -->
+
 
 **Steps to Reproduce**
 <!--- Provide all the steps necessary to reproduce the problem -->
