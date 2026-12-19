@@ -192,3 +192,8 @@ __pycache__/
 /.github/scripts/test_*.py
 /.github/scripts/verify_package.py
 /requirements-dev.txt
+
+# Local media organization guide
+/ElvUI_ShadowLight/Media/README.md
+
+AGENTS.md
