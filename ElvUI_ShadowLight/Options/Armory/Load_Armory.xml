@@ -1,0 +1,17 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+	<Script file="Shared.lua"/>
+	<Script file="Appearance.lua"/>
+	<Script file="Background.lua"/>
+	<Script file="CharacterDetails.lua"/>
+	<Script file="Durability.lua"/>
+	<Script file="EnchantText.lua"/>
+	<Script file="EnchantTextRules.lua"/>
+	<Script file="GemSockets.lua"/>
+	<Script file="ItemLevel.lua"/>
+	<Script file="ItemQuality.lua"/>
+	<Script file="Model.lua"/>
+	<Script file="SlotDecorations.lua"/>
+	<Script file="Transmog.lua"/>
+	<Script file="WarningIndicator.lua"/>
+	<Script file="Armory.lua"/>
+</Ui>

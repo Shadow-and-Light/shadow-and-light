@@ -1,0 +1,6 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+	<Script file="Contacts.lua"/>
+	<Script file="Display.lua"/>
+	<Script file="Rows.lua"/>
+	<Script file="FriendsList.lua"/>
+</Ui>

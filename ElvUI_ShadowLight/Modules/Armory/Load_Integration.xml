@@ -1,0 +1,7 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+	<Script file="InspectLayout.lua"/>
+	<Script file="ModelControls.lua"/>
+	<Script file="InspectStatusView.lua"/>
+	<Script file="Armory.lua"/>
+	<Script file="GearPreview.lua"/>
+</Ui>

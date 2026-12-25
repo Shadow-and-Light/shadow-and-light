@@ -1,0 +1,6 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+	<Script file="Owned.lua"/>
+	<Script file="Statusbars.lua"/>
+	<Script file="UnitFrames.lua"/>
+	<Script file="RoleIcons.lua"/>
+</Ui>

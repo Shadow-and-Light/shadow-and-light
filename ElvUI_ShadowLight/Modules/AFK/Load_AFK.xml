@@ -1,0 +1,9 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+	<Script file="Layout.lua"/>
+	<Script file="Presets.lua"/>
+	<Script file="CustomPresets.lua"/>
+	<Script file="Images.lua"/>
+	<Script file="Artwork.lua"/>
+	<Script file="Details.lua"/>
+	<Script file="AFK.lua"/>
+</Ui>

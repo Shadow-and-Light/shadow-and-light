@@ -1,0 +1,10 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+	<Script file='Professions.lua'/>
+	<Script file='Fishing.lua'/>
+	<Script file='Enchant.lua'/>
+	<Script file='BagActions.lua'/>
+	<Script file='Eligibility.lua'/>
+	<Script file='ActionGlow.lua'/>
+	<Script file='ActionHover.lua'/>
+	<Script file='Deconstruct.lua'/>
+</Ui>

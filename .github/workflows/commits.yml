@@ -37,7 +37,7 @@ jobs:
       - name: Package development build
         uses: BigWigsMods/packager@master
         with:
-          args: -d -n "{package-name}-{project-version}:{package-name}-{project-version}"
+          args: -n "{package-name}-{project-version}:{package-name}-{project-version}"
 
       - name: Save packages and changelog
         uses: actions/upload-artifact@v4

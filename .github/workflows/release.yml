@@ -2,25 +2,93 @@ name: Release
 
 on:
   push:
-    paths-ignore:
-      - '.github/**'
-    branches:
-      - dev
     tags:
-      - '**'
+      - '[0-9]*'
+      - 'v[0-9]*'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   release:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
+    outputs:
+      published: ${{ steps.package.outcome == 'success' }}
     env:
-      CF_API_KEY: ${{ secrets.CF_API_KEY }}
-      # WOWI_API_TOKEN: ${{ secrets.WOWI_API_TOKEN }}
-      # GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}
+      CF_API_TOKEN: ${{ secrets.CF_API_TOKEN || secrets.CF_API_KEY }}
+      GH_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       WAGO_API_TOKEN: ${{ secrets.WAGO_API_TOKEN }}
+      DEPLOY_REPOOC_ORG: ${{ secrets.DEPLOY_REPOOC_ORG }}
+      ANNOUNCER_BOT_TOKEN: ${{ secrets.ANNOUNCER_BOT_TOKEN }}
+      DISCORD_NEWS_CHANNEL_ID: '740300908218417152'
+      # Repository variable: embed (default) or v2. Applies to future announcements.
+      DISCORD_RELEASE_FORMAT: ${{ vars.DISCORD_RELEASE_FORMAT || 'embed' }}
     steps:
-      - name: Clone project
-        uses: actions/checkout@v4
+      - name: Clone Project
+        uses: actions/checkout@v6
         with:
-          fetch-depth: 100
-      - name: Package and release
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generate release notes
+        run: |
+          mkdir -p .release
+          python3 .github/scripts/changelog.py --output .release/CHANGELOG.md
+      - name: Build release package
         uses: BigWigsMods/packager@master
+        with:
+          args: -d -n "{package-name}-{project-version}:{package-name}-{project-version}"
+      - name: Publish release package
+        id: package
+        uses: BigWigsMods/packager@master
+        with:
+          args: -c -n "{package-name}-{project-version}:{package-name}-{project-version}"
+      - name: Save packages and changelog
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ github.sha }}
+          path: |
+            .release/*.zip
+            .release/CHANGELOG.md
+          include-hidden-files: true
+          if-no-files-found: error
+      - name: Refresh community website
+        if: ${{ env.DEPLOY_REPOOC_ORG != '' }}
+        continue-on-error: true
+        run: curl --fail --silent --show-error --request POST --data '{}' "$DEPLOY_REPOOC_ORG"
+      - name: Announce release and crosspost
+        if: ${{ env.ANNOUNCER_BOT_TOKEN != '' }}
+        run: python3 .github/scripts/announce_release.py --changelog .release/CHANGELOG.md
+
+  source-version:
+    needs: release
+    if: ${{ always() && needs.release.outputs.published == 'true' }}
+    runs-on: ubuntu-24.04
+    concurrency:
+      group: source-version-${{ github.repository }}
+      cancel-in-progress: false
+    env:
+      RELEASE_TAG: ${{ github.ref_name }}
+    steps:
+      - name: Checkout default branch
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+
+      - name: Update unpackaged source version
+        run: |
+          python3 .github/scripts/update_source_version.py --tag "$RELEASE_TAG"
+          if git diff --quiet -- ElvUI_ShadowLight/ElvUI_ShadowLight.toc; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ElvUI_ShadowLight/ElvUI_ShadowLight.toc
+          git commit -m "chore(internal): update source fallback to $RELEASE_TAG"
+          git push origin HEAD

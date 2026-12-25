@@ -1,0 +1,5 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+	<Script file='Chat.lua'/>
+	<Script file='Links.lua'/>
+	<Script file='Tabs.lua'/>
+</Ui>

@@ -1,6 +1,24 @@
-package-as: ElvUI_SLE
+package-as: ElvUI_ShadowLight
+enable-nolib-creation: no
 manual-changelog:
-    filename: CHANGELOG.txt
-    markup-type: bbcode
+    filename: .release/CHANGELOG.md
+    markup-type: markdown
 move-folders:
-    ElvUI_SLE/ElvUI_SLE: ElvUI_SLE
+    ElvUI_ShadowLight/ElvUI_ShadowLight: ElvUI_ShadowLight
+ignore:
+  - .github
+  - .gitignore
+  - .hgignore
+  - .vscode
+  - .tmp
+  - .editorconfig
+  - .stylua.toml
+  - .styluaignore
+  - tests
+  - tools
+  - requirements-dev.txt
+  - README.md
+  - AGENTS.md
+  - docs
+  - CHANGELOG.txt
+  - .release

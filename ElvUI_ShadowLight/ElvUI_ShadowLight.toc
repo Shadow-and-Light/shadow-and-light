@@ -1,0 +1,68 @@
+## Interface: 11509, 16001, 20506, 38002, 50504, 120107, 120200
+## Title: |cff1784d1ElvUI|r |cff9482c9Shadow & Light|r
+## Author: Darth Predator, Repooc
+## Version: @project-version@
+## X-PreviousVersion: 4.92
+## Notes: Plugin-edit for |cff1784d1ElvUI|r adding additional features.
+## Notes-ruRU: Плагин-редакция для |cff1784d1ElvUI|r, добавляющий новые функции.
+## RequiredDeps: ElvUI
+## OptionalDeps: AddonSkins, BigWigs, Clique
+## DefaultState: Enabled
+## X-ElvVersion: 16.04
+## X-Curse-Project-ID: 39618
+## X-Wago-ID: 7x61q261
+## SavedVariables: SNL_ArmoryDB
+## IconTexture: Interface\AddOns\ElvUI_ShadowLight\Media\Textures\Chat\ShadowLight
+
+Locales\Load_Locales.xml
+Media\Load_Media.xml
+General\Load_Core.xml
+Defaults\Load_Defaults.xml
+Libraries\Core\LibGetEnchant-1.0\LibGetEnchant-1.0.xml
+Modules\Armory\Load_Armory.xml
+Modules\Armory\CharacterLegacy.lua [AllowLoadGameType vanilla,tbc,wrath]
+Modules\Armory\CharacterInset.lua [AllowLoadGameType standard,mists]
+Modules\Armory\CharacterPaneHost.lua [AllowLoadGameType camelot]
+Modules\Armory\StatsTemplates.xml [AllowLoadGameType standard,camelot,mists]
+Modules\Armory\StatsModel.lua [AllowLoadGameType standard,camelot]
+Modules\Armory\StatsView.lua [AllowLoadGameType standard,camelot]
+Modules\Armory\StatsEra.lua [AllowLoadGameType vanilla]
+Modules\Armory\StatsMists.lua [AllowLoadGameType mists]
+Modules\Armory\StatsRetail.lua [AllowLoadGameType standard]
+Modules\Armory\StatsForever.lua [AllowLoadGameType camelot]
+Modules\Armory\Load_Integration.xml
+Modules\Load_Modules.xml
+Modules\FriendsList\SocialCards.lua [AllowLoadGameType standard,camelot]
+Modules\DataTexts\RaidProgress\Data\Retail.lua [AllowLoadGameType standard]
+Modules\DataTexts\RaidProgress\Data\Mists.lua [AllowLoadGameType mists]
+Modules\DataTexts\RaidProgress\Data\Forever.lua [AllowLoadGameType camelot]
+Modules\DataTexts\RaidProgress\Statistics.lua [AllowLoadGameType standard,mists]
+Modules\DataTexts\RaidProgress\Legacy.lua [AllowLoadGameType camelot]
+Modules\DataTexts\RaidProgress\RaidProgress.lua [AllowLoadGameType standard,mists,camelot]
+Modules\Tooltip\RaidProgress.lua [AllowLoadGameType standard,mists]
+Modules\Armory\InspectProgress.lua [AllowLoadGameType standard,mists]
+Modules\EquipmentManager.lua [AllowLoadGameType standard,wrath,mists,camelot]
+Modules\TalkingHead.lua [AllowLoadGameType standard,camelot]
+Modules\Load_Retail.xml [AllowLoadGameType standard]
+Modules\LocationPanel\Data\TBC.lua [AllowLoadGameType standard,tbc,wrath,mists]
+Modules\LocationPanel\Data\Wrath.lua [AllowLoadGameType standard,wrath,mists]
+Modules\LocationPanel\Data\Mists.lua [AllowLoadGameType standard,mists]
+Modules\LocationPanel\Data\Retail.lua [AllowLoadGameType standard]
+Modules\LocationPanel\Flyouts.lua [AllowLoadGameType standard,camelot]
+Modules\LocationPanel\NativeWaypoints.lua [AllowLoadGameType standard,camelot]
+Modules\LocationPanel\Recommendations\Classic.lua [AllowLoadGameType vanilla,tbc,wrath,camelot]
+Modules\LocationPanel\Recommendations\Outland.lua [AllowLoadGameType tbc,wrath]
+Modules\LocationPanel\Recommendations\Northrend.lua [AllowLoadGameType wrath]
+Modules\Professions\Data\Standard.lua [AllowLoadGameType standard]
+Modules\Professions\Data\Vanilla.lua [AllowLoadGameType vanilla]
+Modules\Professions\Data\TBC.lua [AllowLoadGameType tbc]
+Modules\Professions\Data\Wrath.lua [AllowLoadGameType wrath]
+Modules\Professions\Data\Mists.lua [AllowLoadGameType mists]
+Modules\Professions\Data\Camelot.lua [AllowLoadGameType camelot]
+Skins\Load_Skins.xml
+Skins\Blizzard\PetBattleLayout.lua [AllowLoadGameType standard,mists]
+Options\Load_Options.xml
+Options\DataTexts\RaidProgress.lua [AllowLoadGameType standard,mists,camelot]
+Options\RaidProgress.lua [AllowLoadGameType standard,mists]
+Options\EquipmentManager.lua [AllowLoadGameType standard,wrath,mists,camelot]
+Options\Retail\Legacy.lua [AllowLoadGameType standard]

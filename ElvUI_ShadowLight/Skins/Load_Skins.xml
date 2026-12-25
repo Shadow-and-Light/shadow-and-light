@@ -1,0 +1,5 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+	<Script file="Skins.lua"/>
+	<Include file="Blizzard\Load_Blizzard.xml"/>
+	<Include file="AddOns\Load_AddOns.xml"/>
+</Ui>

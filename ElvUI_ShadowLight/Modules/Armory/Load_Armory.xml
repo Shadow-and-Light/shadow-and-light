@@ -1,0 +1,22 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+	<Include file="Load_Model.xml"/>
+	<Script file="AppearanceModel.lua"/>
+	<Script file="WarningIndicatorModel.lua"/>
+	<Script file="Ownership.lua"/>
+	<Script file="ItemLevelView.lua"/>
+	<Script file="EnchantText.lua"/>
+	<Script file="EnhancementView.lua"/>
+	<Script file="SlotLayout.lua"/>
+	<Script file="DurabilityView.lua"/>
+	<Script file="QualityView.lua"/>
+	<Script file="DecorationView.lua"/>
+	<Script file="StatsStyle.lua"/>
+	<Script file="AppearanceView.lua"/>
+	<Script file="WarningIndicatorView.lua"/>
+	<Script file="ArtworkLayout.lua"/>
+	<Script file="ModelStyleView.lua"/>
+	<Script file="ModelBackdrop.lua"/>
+	<Script file="LayoutState.lua"/>
+	<Script file="Identity.lua"/>
+	<Script file="CharacterLayout.lua"/>
+</Ui>

@@ -1,0 +1,7 @@
+## Title: Lib: GetEnchant (Shadow & Light fork)
+## Notes: Enchant ID names; private library embedded by Shadow & Light
+## Author: Xelectra, Repooc
+## X-License: MIT
+## Version: 1.0.0-ShadowLight
+
+LibGetEnchant-1.0.xml

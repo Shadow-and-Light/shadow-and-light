@@ -1,54 +1,28 @@
 # Shadow & Light
 
-**NOTE: THIS IS NOT ELVUI**
+Shadow & Light (S&L) is an ElvUI plugin with custom Armory layouts, AFK themes and a travel menu. Keep your layout and enable just the features you want.
 
-**Suggestions/Concerns/Issues:**
+**Requires [ElvUI](https://tukui.org/elvui) 16.04 or newer.** Type `/ec` and select **Shadow & Light**.
 
-[Ticket System](https://github.com/Shadow-and-Light/shadow-and-light/issues "This link takes you to the ticket system on Github.com, please make an account and submit your ticket.")
+## Armory Mode
 
-**ElvUI Download Links:**
+Set your character against the fiery sky of **Eclipse** or the stormy coast of **Tidecaller**. Choose from six presets and customize the artwork, fonts and gear details. Style Character and Inspect separately or copy settings between them.
 
-[Tukui Website](https://tukui.org/elvui "This link takes you to the Tukui.org website, you may download it here.")
+See item levels, enchants and gems beside each slot. Spot missing enchants, empty sockets and damaged gear before a raid. Inspect another player to find transmog appearances missing from your collection.
 
-**S&L Download Links:**
+## Beyond the Armory
 
-[Wago Addons](https://addons.wago.io/addons/shadow-and-light "This link takes you to the Wago Addons website, you may download it here.")
+- **AFK Mode** — Frame your character with faction banners, animated panels and a custom clock. Share your presets across characters.
+- **Location Panel** — Show coordinates, pin your favorite teleports and check their cooldowns. Mark dungeon entrances with Blizzard waypoints or TomTom.
+- **Linked Movers** — Ctrl + Left Click to link frames, then move, align or evenly space them. Undo and redo before locking your layout.
+- **Friends List** — Give friends nicknames, create groups and highlight who’s in your zone.
+- **DataTexts** — Track gold across characters and set currency goals. See raid progress on Retail, Mists and Forever.
+- **Equipment Manager** — Switch gear sets automatically by zone, instance type or specialization. Preview swaps before enabling rules.
 
-[Curse Website](https://www.curseforge.com/wow/addons/elvui-shadow-light/ "This link takes you to the Curseforge.com website, you may download it here and help support the developers.")
+## Compatibility & Support
 
-**Features:**
+Supports Retail, Classic Era, The Burning Crusade, Wrath Titan, Mists of Pandaria and Forever. Features vary by WoW version.
 
-- Armory Mode Style Character & Inspect frame
-- Go afk in style with our Afk feature
-- Customize various texts including, Zone, Chat editbox, Mailbox
-- Add Coordinates on the Minimap
-- Show full values for Exp/Rep Bars
-- Customizable background panels.
-- Customize Combat Icon position on player unitframe.
-- Equipment Manager for ability to swap equipment sets based on zone/instance/spec, can even display equipment set name on items in your bags.
-- LFR progression in Time Datatext.
-- Misc Custom UI Button (Quickly access ElvUI Config, ReloadUI, Toggle Move Anchors, Boss mod config/options (DBM, DXE, or Bigwigs), Addons Manager (stAddOnManager or ACP)
-- Movable Pet Battle Actionbar
-- Movable Raid Utility menu.
-- PvP Auto Release
-- Skinned Raid Marker Bar
-- And more!
+**Upgrading from `ElvUI_SLE`?** Disable the old addon. S&L settings start fresh. Your ElvUI profile stays intact.
 
-**Skins:**
-
-- Additional features for ElvUI skins:
-- Pet Battles
-- Objective Tracker
-- Merchant
-
-**Included Addons:**
-
-- [UI Buttons by Swordyy](http://www.tukui.org/ "This idea by Swordyy.")
-
-*Did we forget anyone? O_o*
-
-
-**Technical Support Information**
-
-If you want support regardless if it's on discord or in a ticket, We need some information from you other than the problem you are having. Before posting, PLEASE, make sure you are up to date with Shadow & Light AND ElvUI.  Verify this by doing ```/estatus``` and compare the ElvUI version to the download and Shadow & Light version to the client as well.
-You will need to do ```/slerror on``` which will  **DISABLE ALL** addons except for ElvUI and S&L to try to reproduce the issue. It is important that you do that so we can narrow down what is causing the problem faster than repeating the same thing to people.
+[Report a bug](https://github.com/Shadow-and-Light/shadow-and-light/issues) with your WoW build, ElvUI and S&L versions, and steps to reproduce it.

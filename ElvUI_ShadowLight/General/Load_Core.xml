@@ -1,0 +1,17 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+	<Script file='Core.lua'/>
+	<Script file='Clients.lua'/>
+	<Script file='Lifecycle.lua'/>
+	<Script file='Globals.lua'/>
+	<Script file='Toolkit.lua'/>
+	<Script file='Settings.lua'/>
+	<Script file='ProfileCopy.lua'/>
+	<Script file='Compatibility.lua'/>
+	<Script file='ToolsRU.lua'/>
+	<Script file='Media.lua'/>
+	<Script file='Presets.lua'/>
+	<Script file='Presets\Darth.lua'/>
+	<Script file='Install.lua'/>
+	<Script file='StaticPopups.lua'/>
+	<Script file='Commands.lua'/>
+</Ui>

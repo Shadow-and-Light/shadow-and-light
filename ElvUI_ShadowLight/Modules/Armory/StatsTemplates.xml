@@ -1,0 +1,15 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+	<Frame name="SNL_AverageItemLevelTemplate" virtual="true" enableMouse="false">
+		<Size x="187" y="29"/>
+		<Layers>
+			<Layer level="BACKGROUND">
+				<!-- ElvUI's native ScrollBox skin expects Background on every stat row. -->
+				<Texture parentKey="Background" setAllPoints="true" hidden="true"/>
+			</Layer>
+			<Layer level="ARTWORK">
+				<FontString parentKey="Label" inherits="GameFontNormalSmall"/>
+				<FontString parentKey="Value" inherits="GameFontHighlightLarge"/>
+			</Layer>
+		</Layers>
+	</Frame>
+</Ui>

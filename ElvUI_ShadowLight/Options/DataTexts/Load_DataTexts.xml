@@ -1,0 +1,9 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+	<!--Core-->
+	<Script file='DataTexts.lua'/>
+	<Script file='Misc.lua'/>
+	<Script file='Currency.lua'/>
+	<Script file='Time.lua'/>
+	<Script file='Friends.lua'/>
+	<Script file='Guild.lua'/>
+</Ui>

@@ -1,0 +1,6 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+	<Script file="EnchantNames.lua"/>
+	<Script file="LegacyDetails.lua"/>
+	<Script file="Details.lua"/>
+	<Script file="Model.lua"/>
+</Ui>

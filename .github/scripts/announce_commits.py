@@ -16,7 +16,7 @@ from urllib.parse import parse_qsl, quote, urlencode, urlsplit, urlunsplit
 from urllib.request import Request, urlopen
 
 
-BANNER = "https://repository-images.githubusercontent.com/482364703/3140862c-8faf-45cd-bd5f-7f62968dbd23"
+BANNER = "https://media.forgecdn.net/attachments/302/107/sle_banner_v2.png"
 ACCENT = 0x9482C9
 TEXT_LIMIT = 3800  # Leave room below Discord's aggregate Components V2 text limit.
 COMMITS_PER_PART = 5
@@ -72,7 +72,8 @@ def build_payloads(event, addon_name, message_format="v2", run_url=None):
         if parsed.scheme != "https" or parsed.netloc != "github.com" or not parsed.path.startswith("/" + repository + "/actions/runs/"):
             raise ValueError("Invalid GitHub Actions run URL.")
         links += f" · [Build](<{run_url}>)"
-    footer = "Repooc Reforged"
+    links += " · [S&L Discord](<https://discord.gg/zspjRWp>)"
+    footer = "Shadow & Light"
     blocks = []
     for commit in commits:
         sha = commit["id"]
@@ -175,7 +176,7 @@ def post_webhook(webhook, payload, sleep=time.sleep):
     url = webhook_url(webhook, "components" in payload)
     for attempt in range(MAX_RETRIES + 1):
         request = Request(url, data=json.dumps(payload).encode("utf-8"), method="POST",
-                          headers={"Content-Type": "application/json", "User-Agent": "RepoocReforged-Commits/1.0"})
+                          headers={"Content-Type": "application/json", "User-Agent": "ElvUI_ShadowLight-Commits/1.0"})
         try:
             with urlopen(request, timeout=30) as response:
                 result = json.load(response)

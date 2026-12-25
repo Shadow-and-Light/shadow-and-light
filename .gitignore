@@ -188,6 +188,8 @@ __pycache__/
 
 /tests/
 /docs/
+# Local profession data updater
+/tools/update_profession_data.py
 # Local validation support (tests and working docs remain on this machine).
 /.github/scripts/test_*.py
 /.github/scripts/verify_package.py

@@ -1,0 +1,26 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+	<Script file="ActionBars.lua"/>
+	<Include file="AFK\Load_AFK.xml"/>
+	<Script file="Backgrounds.lua"/>
+	<Include file="Bags\Load_Bags.xml"/>
+	<Include file="Chat\Load_Chat.xml"/>
+	<Include file="DataBars\Load_DataBars.xml"/>
+	<Include file="DataTexts\Load_DataTexts.xml"/>
+	<Include file="FriendsList\Load_FriendsList.xml"/>
+	<Include file="LocationPanel\Load_LocationPanel.xml"/>
+	<Script file="Loot.lua"/>
+	<Include file="Minimap\Load_Minimap.xml"/>
+	<Include file="Movers\Load_Movers.xml"/>
+	<Script file="Nameplates.lua"/>
+	<Script file="ObjectiveTracker.lua"/>
+	<Include file="Professions\Load_Professions.xml"/>
+	<Script file="PvP.lua"/>
+	<Include file="Quests\Load_Quests.xml"/>
+	<Script file="RaidMarkers.lua"/>
+	<Script file="RaidRoleIcons.lua"/>
+	<Include file="Tooltip\Load_Tooltip.xml"/>
+	<Include file="UIButtons\Load_UIButtons.xml"/>
+	<Include file="UnitFrames\Load_UnitFrames.xml"/>
+	<Script file="Vehicle.lua"/>
+	<Script file="Viewport.lua"/>
+</Ui>

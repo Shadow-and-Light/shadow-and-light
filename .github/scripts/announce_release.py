@@ -12,14 +12,14 @@ from urllib.request import Request, urlopen
 
 
 API = "https://discord.com/api/v10"
-BANNER = "https://repository-images.githubusercontent.com/482364703/3140862c-8faf-45cd-bd5f-7f62968dbd23"
+BANNER = "https://media.forgecdn.net/attachments/302/107/sle_banner_v2.png"
 ADDON_PAGES = (
     ("CurseForge", "https://www.curseforge.com/wow/addons/elvui-shadow-light"),
     ("Wago", "https://addons.wago.io/addons/shadow-and-light"),
 )
 COMMUNITY = (
-    ("Addon Support", "https://github.com/Shadow-and-Light/shadow-and-light/issues"),
-    ("Support Repooc Reforged", "https://discord.com/servers/repooc-reforged-1162274244487561216"),
+    ("S&L Discord", "https://discord.gg/zspjRWp"),
+    ("Report an Issue", "https://github.com/Shadow-and-Light/shadow-and-light/issues"),
 )
 
 
@@ -47,7 +47,7 @@ def build_payload(version, changelog, release_url, timestamp=None, message_forma
     if units(title) > 256:
         raise ValueError("Release title exceeds Discord's 256-character limit.")
     timestamp = timestamp or datetime.now(timezone.utc).isoformat()
-    footer = f"Repooc Reforged • {version}"
+    footer = f"Shadow & Light • {version}"
     community = "\n".join(f"[{label}]({url})" for label, url in COMMUNITY)
     if message_format == "v2":
         return {

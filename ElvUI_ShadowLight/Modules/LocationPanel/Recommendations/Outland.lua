@@ -1,0 +1,32 @@
+local SNL = unpack(ElvUI_ShadowLight)
+local zones, dungeons = SNL.LocationPanel.ClassicZones, SNL.LocationPanel.ClassicDungeons
+
+zones[1941] = { 1, 10, 'Horde' } -- Eversong Woods
+zones[1942] = { 10, 20, 'Horde' } -- Ghostlands
+zones[1943] = { 1, 10, 'Alliance' } -- Azuremyst Isle
+zones[1950] = { 10, 20, 'Alliance' } -- Bloodmyst Isle
+zones[1944] = { 58, 63 } -- Hellfire Peninsula
+zones[1946] = { 60, 64 } -- Zangarmarsh
+zones[1952] = { 62, 65 } -- Terokkar Forest
+zones[1951] = { 64, 67 } -- Nagrand
+zones[1949] = { 65, 68 } -- Blade's Edge Mountains
+zones[1953] = { 67, 70 } -- Netherstorm
+zones[1948] = { 67, 70 } -- Shadowmoon Valley
+zones[1957] = { 70, 70 } -- Isle of Quel'Danas
+
+dungeons[543] = { 58, 63, 1944, 48, 53 } -- Hellfire Ramparts
+dungeons[542] = { 59, 64, 1944, 46, 52 } -- The Blood Furnace
+dungeons[547] = { 60, 65, 1946, 50, 41 } -- The Slave Pens
+dungeons[546] = { 61, 66, 1946, 50, 41 } -- The Underbog
+dungeons[557] = { 62, 67, 1952, 40, 58 } -- Mana-Tombs
+dungeons[558] = { 63, 68, 1952, 35, 66 } -- Auchenai Crypts
+dungeons[560] = { 64, 69, 1446, 66, 49 } -- Old Hillsbrad Foothills
+dungeons[556] = { 65, 70, 1952, 44, 66 } -- Sethekk Halls
+dungeons[269] = { 68, 70, 1446, 66, 49 } -- The Black Morass
+dungeons[555] = { 68, 70, 1952, 40, 73 } -- Shadow Labyrinth
+dungeons[545] = { 68, 70, 1946, 50, 41 } -- The Steamvault
+dungeons[540] = { 68, 70, 1944, 48, 51 } -- The Shattered Halls
+dungeons[554] = { 68, 70, 1953, 70, 69 } -- The Mechanar
+dungeons[553] = { 68, 70, 1953, 72, 55 } -- The Botanica
+dungeons[552] = { 69, 70, 1953, 74, 57 } -- The Arcatraz
+dungeons[585] = { 70, 70, 1957, 61, 31 } -- Magisters' Terrace

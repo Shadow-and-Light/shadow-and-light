@@ -1,0 +1,11 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+	<Script file="Dropdown.lua"/>
+	<Script file="TravelData.lua"/>
+	<Script file="TravelDestinations.lua"/>
+	<Script file="TravelMenu.lua"/>
+	<Script file="Recommendations.lua"/>
+	<Script file="Waypoints.lua"/>
+	<Script file="Bindings.lua"/>
+	<Script file="Tooltip.lua"/>
+	<Script file="LocationPanel.lua"/>
+</Ui>

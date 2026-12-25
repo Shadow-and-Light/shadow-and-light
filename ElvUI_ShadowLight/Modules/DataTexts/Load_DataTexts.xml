@@ -1,0 +1,15 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+	<Script file="DataTexts.lua"/>
+	<Script file="LFR.lua"/>
+	<Script file="CurrencyGold.lua"/>
+	<Script file="Currency.lua"/>
+	<Script file="ItemLevel.lua"/>
+	<Script file="Mail.lua"/>
+	<Script file="Played.lua"/>
+	<Script file="Regen.lua"/>
+	<Script file="Social.lua"/>
+	<Script file="Friends.lua"/>
+	<Script file="Guild.lua"/>
+	<Script file="Time.lua"/>
+	<Script file="Version.lua"/>
+</Ui>
