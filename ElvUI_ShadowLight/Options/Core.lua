@@ -19,8 +19,7 @@ local function configTable()
 		E.PluginInstaller:Queue(SNL.installTable)
 		E:ToggleOptions()
 	end)
-	E.Options.args.snl.args.Reset = ACH:Execute(
-		L['Reset'],
+	E.Options.args.snl.args.Reset = ACH:Execute(L['Reset'],
 		L['SNL_RESET_PROFILE_CONFIRM'],
 		6,
 		function()
