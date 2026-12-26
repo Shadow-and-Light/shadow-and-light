@@ -35,10 +35,10 @@ local function UpdateCardTooltip(card, tooltip)
 		-- If Blizzard cannot expose a line, only show the public fields from this card.
 		tooltip:ClearLines()
 		tooltip:AddLine(view.heading, 1, 1, 1)
-		tooltip:AddLine(view.location, .8, .84, .9, true)
+		tooltip:AddLine(view.location, 0.8, 0.84, 0.9, true)
 		if view.note then tooltip:AddLine(view.note, 1, 1, 1, true) end
 	end
-	if view.group then tooltip:AddLine(view.group, .5, .8, 1) end
+	if view.group then tooltip:AddLine(view.group, 0.5, 0.8, 1) end
 end
 
 function FL.UpdateCard(card)

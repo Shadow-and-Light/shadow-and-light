@@ -53,7 +53,7 @@ function Armory:ShowGearPreview(which, paper)
 		label = paper:CreateFontString(nil, 'OVERLAY')
 		label:FontTemplate()
 		label:Point('TOPLEFT', paper, 'TOPLEFT', 12, -28)
-		label:SetTextColor(1, .82, 0)
+		label:SetTextColor(1, 0.82, 0)
 		label:SetText(L["SNL_ARMORY_PREVIEW"])
 		markers[paper] = label
 	end

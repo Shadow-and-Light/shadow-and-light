@@ -47,63 +47,63 @@ end
 local styles = {
 	classic = {
 		label = L["SNL_ARMORY_PRESET_CLASSIC"], description = L["SNL_ARMORY_CLASSIC_DESC"],
-		image = 'CLASS', fill = { r = .04, g = .06, b = .08, a = 1 },
-		border = 'CORNERS', borderColor = { r = .88, g = .66, b = .3, a = .48 },
-		imageAlpha = .78, dim = .16, sides = .96, top = .94, bottom = .92, span = .4,
+		image = 'CLASS', fill = { r = 0.04, g = 0.06, b = 0.08, a = 1 },
+		border = 'CORNERS', borderColor = { r = 0.88, g = 0.66, b = 0.3, a = 0.48 },
+		imageAlpha = 0.78, dim = 0.16, sides = 0.96, top = 0.94, bottom = 0.92, span = 0.4,
 		nameFont = 'Friz Quadrata TT', nameSize = 23, trim = 'GILTEDGE',
-		nameColor = { r = 1, g = .82, b = .48, a = 1 }, details = { r = 1, g = .93, b = .8, a = 1 },
-		strip = 'GILDEDFADE', stripAlpha = .9, weapon = 'ROYALSILK', warningSize = 13, levels = { r = 1, g = .93, b = .8 },
-		heading = 'ORNAMENTAL', spacing = 0, shading = .55, labels = { r = .92, g = .89, b = .83, a = 1 },
-		decimals = 2, gradient = { r = 1, g = .76, b = .37, a = .15 }, gradientHeight = 38,
+		nameColor = { r = 1, g = 0.82, b = 0.48, a = 1 }, details = { r = 1, g = 0.93, b = 0.8, a = 1 },
+		strip = 'GILDEDFADE', stripAlpha = 0.9, weapon = 'ROYALSILK', warningSize = 13, levels = { r = 1, g = 0.93, b = 0.8 },
+		heading = 'ORNAMENTAL', spacing = 0, shading = 0.55, labels = { r = 0.92, g = 0.89, b = 0.83, a = 1 },
+		decimals = 2, gradient = { r = 1, g = 0.76, b = 0.37, a = 0.15 }, gradientHeight = 38,
 	},
 	retuned = {
 		label = L["SNL_ARMORY_PRESET_RETUNED"], description = L["SNL_ARMORY_RETUNED_DESC"],
-		image = 'CLASS', fill = { r = .055, g = .07, b = .085, a = 1 },
-		imageAlpha = .76, dim = .18, sides = .89, top = .82, bottom = .9, span = .34,
-		nameSize = 20, details = { r = 1, g = .93, b = .8, a = 1 },
-		strip = 'GRADIENT', stripAlpha = .82, tint = { r = .02, g = .025, b = .035 },
-		weapon = 'ROYALSILK', levels = { r = 1, g = .93, b = .8 },
-		heading = 'PLAIN', headingColor = { r = 1, g = .82, b = .48, a = 1 },
-		spacing = 2, shading = .45, labels = { r = .92, g = .89, b = .83, a = 1 },
-		decimals = 2, gradient = { r = 1, g = .76, b = .37, a = .09 }, gradientHeight = 30,
+		image = 'CLASS', fill = { r = 0.055, g = 0.07, b = 0.085, a = 1 },
+		imageAlpha = 0.76, dim = 0.18, sides = 0.89, top = 0.82, bottom = 0.9, span = 0.34,
+		nameSize = 20, details = { r = 1, g = 0.93, b = 0.8, a = 1 },
+		strip = 'GRADIENT', stripAlpha = 0.82, tint = { r = 0.02, g = 0.025, b = 0.035 },
+		weapon = 'ROYALSILK', levels = { r = 1, g = 0.93, b = 0.8 },
+		heading = 'PLAIN', headingColor = { r = 1, g = 0.82, b = 0.48, a = 1 },
+		spacing = 2, shading = 0.45, labels = { r = 0.92, g = 0.89, b = 0.83, a = 1 },
+		decimals = 2, gradient = { r = 1, g = 0.76, b = 0.37, a = 0.09 }, gradientHeight = 30,
 	},
 	modern = {
 		label = L["SNL_ARMORY_PRESET_MODERN"], description = L["SNL_ARMORY_MODERN_DESC"],
-		image = 'CLASS', fill = { r = .06, g = .08, b = .11, a = 1 }, border = 'CLASS',
-		imageAlpha = .48, dim = .24, sides = .92, top = .9, bottom = .86, span = .42,
-		nameSize = 20, strip = 'GRADIENT', stripAlpha = .14, levels = { r = .8, g = .84, b = .9 },
-		heading = 'LEFT_DIVIDER', spacing = 3, shading = .35,
-		decimals = 1, gradient = { r = .65, g = .65, b = .87, a = .14 }, gradientHeight = 40,
+		image = 'CLASS', fill = { r = 0.06, g = 0.08, b = 0.11, a = 1 }, border = 'CLASS',
+		imageAlpha = 0.48, dim = 0.24, sides = 0.92, top = 0.9, bottom = 0.86, span = 0.42,
+		nameSize = 20, strip = 'GRADIENT', stripAlpha = 0.14, levels = { r = 0.8, g = 0.84, b = 0.9 },
+		heading = 'LEFT_DIVIDER', spacing = 3, shading = 0.35,
+		decimals = 1, gradient = { r = 0.65, g = 0.65, b = 0.87, a = 0.14 }, gradientHeight = 40,
 	},
 	minimal = {
 		label = L["SNL_ARMORY_PRESET_MINIMAL"], description = L["SNL_ARMORY_MINIMAL_DESC"],
-		image = 'NONE', fill = { r = .06, g = .09, b = .12, a = 1 },
-		nameSize = 17, levels = { r = .8, g = .84, b = .9 },
+		image = 'NONE', fill = { r = 0.06, g = 0.09, b = 0.12, a = 1 },
+		nameSize = 17, levels = { r = 0.8, g = 0.84, b = 0.9 },
 		heading = 'UNDERLINE', spacing = 6, decimals = 0,
 	},
 	eclipse = {
 		label = L["SNL_ARMORY_PRESET_ECLIPSE"], description = L["SNL_ARMORY_ECLIPSE_DESC"],
-		image = 'Eclipse', fill = { r = .085, g = .043, b = .058, a = 1 },
-		border = 'CORNERS', borderColor = { r = 1, g = .55, b = .24, a = .56 },
-		imageAlpha = .84, dim = .16, sides = .97, top = .93, bottom = .89, span = .32,
+		image = 'Eclipse', fill = { r = 0.085, g = 0.043, b = 0.058, a = 1 },
+		border = 'CORNERS', borderColor = { r = 1, g = 0.55, b = 0.24, a = 0.56 },
+		imageAlpha = 0.84, dim = 0.16, sides = 0.97, top = 0.93, bottom = 0.89, span = 0.32,
 		nameFont = 'Friz Quadrata TT', nameSize = 22, trim = 'SUNSPIRE',
-		nameColor = { r = 1, g = .85, b = .58, a = 1 }, details = { r = 1, g = .84, b = .75, a = 1 },
-		strip = 'GILDEDFADE', stripAlpha = .78, weapon = 'GILTEDGE', warningSize = 13, levels = { r = 1, g = .9, b = .74 },
-		heading = 'DIVIDER', headingColor = { r = 1, g = .72, b = .43, a = 1 },
-		spacing = 2, shading = .4, labels = { r = .96, g = .84, b = .78, a = 1 },
-		decimals = 2, gradient = { r = 1, g = .37, b = .15, a = .19 }, gradientHeight = 38,
+		nameColor = { r = 1, g = 0.85, b = 0.58, a = 1 }, details = { r = 1, g = 0.84, b = 0.75, a = 1 },
+		strip = 'GILDEDFADE', stripAlpha = 0.78, weapon = 'GILTEDGE', warningSize = 13, levels = { r = 1, g = 0.9, b = 0.74 },
+		heading = 'DIVIDER', headingColor = { r = 1, g = 0.72, b = 0.43, a = 1 },
+		spacing = 2, shading = 0.4, labels = { r = 0.96, g = 0.84, b = 0.78, a = 1 },
+		decimals = 2, gradient = { r = 1, g = 0.37, b = 0.15, a = 0.19 }, gradientHeight = 38,
 	},
 	tidecaller = {
 		label = L["SNL_ARMORY_PRESET_TIDECALLER"], description = L["SNL_ARMORY_TIDECALLER_DESC"],
-		image = 'Tidecaller', fill = { r = .025, g = .085, b = .115, a = 1 },
-		borderColor = { r = .41, g = .83, b = .89, a = .46 },
-		imageAlpha = .8, dim = .18, sides = .98, top = .94, bottom = .87, span = .31,
-		nameSize = 21, trim = 'MOONCREST', nameColor = { r = .8, g = .98, b = 1, a = 1 },
-		details = { r = .76, g = .89, b = .95, a = 1 },
-		strip = 'SILVERTHREAD', stripAlpha = .38, stripLength = 112, weapon = 'STARLIGHT', levels = { r = .69, g = .97, b = 1 },
-		heading = 'LEFT_DIVIDER', headingColor = { r = .51, g = .94, b = .92, a = 1 },
-		spacing = 3, shading = .35, labels = { r = .75, g = .87, b = .91, a = 1 },
-		decimals = 1, gradient = { r = .24, g = .82, b = .89, a = .17 }, gradientHeight = 38,
+		image = 'Tidecaller', fill = { r = 0.025, g = 0.085, b = 0.115, a = 1 },
+		borderColor = { r = 0.41, g = 0.83, b = 0.89, a = 0.46 },
+		imageAlpha = 0.8, dim = 0.18, sides = 0.98, top = 0.94, bottom = 0.87, span = 0.31,
+		nameSize = 21, trim = 'MOONCREST', nameColor = { r = 0.8, g = 0.98, b = 1, a = 1 },
+		details = { r = 0.76, g = 0.89, b = 0.95, a = 1 },
+		strip = 'SILVERTHREAD', stripAlpha = 0.38, stripLength = 112, weapon = 'STARLIGHT', levels = { r = 0.69, g = 0.97, b = 1 },
+		heading = 'LEFT_DIVIDER', headingColor = { r = 0.51, g = 0.94, b = 0.92, a = 1 },
+		spacing = 3, shading = 0.35, labels = { r = 0.75, g = 0.87, b = 0.91, a = 1 },
+		decimals = 1, gradient = { r = 0.24, g = 0.82, b = 0.89, a = 0.17 }, gradientHeight = 38,
 	},
 }
 local presets = {}
@@ -122,7 +122,7 @@ local function SetArtwork(page, style)
 	art.customColors = true
 	art.border = true
 	art.borderStyle = style.border or 'DEFAULT'
-	art.borderColor = style.borderColor or { r = .15, g = .18, b = .23, a = .8 }
+	art.borderColor = style.borderColor or { r = 0.15, g = 0.18, b = 0.23, a = 0.8 }
 	art.fillColor = style.fill
 	if style.image ~= 'NONE' then
 		art.imageAlpha, art.imageDim = style.imageAlpha, style.dim
@@ -143,7 +143,7 @@ local function SetArtwork(page, style)
 	identity.details.fontSize = 12
 	identity.details.fontStyle = 'OUTLINE'
 	identity.details.customColor = true
-	identity.details.color = style.details or { r = .8, g = .85, b = .91, a = 1 }
+	identity.details.color = style.details or { r = 0.8, g = 0.85, b = 0.91, a = 1 }
 	identity.trim.enable = style.trim ~= nil
 	if style.trim then identity.trim.texture = style.trim end
 end
@@ -154,8 +154,8 @@ local function SetGear(page, style)
 	decor.enable = detailed
 	decor.texture = style.strip or 'GRADIENT'
 	if style.stripLength then decor.length = style.stripLength end
-	decor.height = modern and .9 or 1
-	decor.alpha = style.stripAlpha or .14
+	decor.height = modern and 0.9 or 1
+	decor.alpha = style.stripAlpha or 0.14
 	decor.colorMode = modern and 'QUALITY' or 'ORIGINAL'
 	if style.tint then
 		decor.colorMode = 'CUSTOM'
@@ -165,7 +165,7 @@ local function SetGear(page, style)
 	decor.weapons = style.weapon ~= nil
 	if style.weapon then decor.weaponTexture = style.weapon end
 	decor.weaponLength = 176
-	decor.weaponAlpha = .95
+	decor.weaponAlpha = 0.95
 
 	local level, enchant, gem = page.ilvl, page.enchant, page.gem
 	level.font = page.identity.details.font
@@ -181,7 +181,7 @@ local function SetGear(page, style)
 	enchant.xOffset = 8
 	enchant.yOffset = -11
 	enchant.width = 112
-	enchant.color = { r = .64, g = .92, b = .72 }
+	enchant.color = { r = 0.64, g = 0.92, b = 0.72 }
 	gem.enable = detailed
 	gem.sideSlots.anchor = 'CENTER'
 	gem.sideSlots.xOffset = 46
@@ -251,13 +251,13 @@ local function CharacterPreset(page, style)
 	stats.enable = true
 	stats.font = page.identity.details.font
 	stats.rowShading = style.shading ~= nil
-	stats.shadingOpacity = style.shading or .35
+	stats.shadingOpacity = style.shading or 0.35
 	stats.headerStyle = style.heading
 	stats.categorySpacing = style.spacing
 	stats.headers.enable = true
 	stats.headers.font = page.identity.name.font
 	stats.headers.classColor = modern
-	stats.headers.classLightness = modern and .55 or 0
+	stats.headers.classLightness = modern and 0.55 or 0
 	stats.headers.fontSize = detailed and 14 or 13
 	stats.headers.color = style.headingColor or CopyTable(page.identity.name.color)
 	stats.labels.enable = true
@@ -279,7 +279,7 @@ local function CharacterPreset(page, style)
 	average.font = stats.font
 	average.fontSize = detailed and 18 or 12
 	average.gradient = detailed
-	average.overallColor = { r = .8, g = .85, b = .91 }
+	average.overallColor = { r = 0.8, g = 0.85, b = 0.91 }
 	if detailed then
 		average.color = CopyTable(style.levels)
 		average.gradientColor = style.gradient

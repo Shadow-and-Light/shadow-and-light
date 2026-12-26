@@ -374,7 +374,7 @@ local function GoalRow(config, row, target)
 	elseif config.goalRemaining then
 		text = text .. '  ' .. format(L["SNL_DT_CURRENCY_GOAL_LEFT"], FormatNumber(target - row.quantity))
 	end
-	DT.tooltip:AddDoubleLine(label, text, .7, .8, .9, color.r, color.g, color.b)
+	DT.tooltip:AddDoubleLine(label, text, 0.7, 0.8, 0.9, color.r, color.g, color.b)
 end
 
 local function CurrencyRows(config, rows)

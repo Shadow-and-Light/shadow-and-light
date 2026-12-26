@@ -14,7 +14,7 @@ local function SetValue(text, fact, decimals)
 		if fact.id == 'runSpeed' then
 			-- Let the client convert yards per second to percent without reading the speed in Lua.
 			speed.fractionDivisor = 10 ^ decimals
-			speed.significandDivisor = (_G.BASE_MOVEMENT_SPEED * .01) / speed.fractionDivisor
+			speed.significandDivisor = (_G.BASE_MOVEMENT_SPEED * 0.01) / speed.fractionDivisor
 			text:SetFormattedText('%s%%', AbbreviateNumbers(value, speedFormat))
 			return
 		end

@@ -206,7 +206,7 @@ local function CreateListButton(frame)
 	button:SetAttribute('useOnKeyDown', false)
 	button.hoverTex = button:CreateTexture(nil, 'BACKGROUND')
 	button.hoverTex:SetAllPoints()
-	button.hoverTex:SetColorTexture(1, 1, 1, .1)
+	button.hoverTex:SetColorTexture(1, 1, 1, 0.1)
 	button.hoverTex:Hide()
 
 	button.icon = button:CreateTexture(nil, 'ARTWORK')
@@ -344,7 +344,7 @@ end
 
 local function OnUpdate(frame, elapsed)
 	frame.cooldownElapsed = frame.cooldownElapsed + elapsed
-	if frame.cooldownElapsed < .5 or InCombatLockdown() then
+	if frame.cooldownElapsed < 0.5 or InCombatLockdown() then
 		return
 	end
 	frame.cooldownElapsed = 0
@@ -448,7 +448,7 @@ local function StyleButton(btn, entry, settings, justify, width, started, now)
 
 	local remaining = T.IsPublicNumber(entry.cooldown, 0, 2147483647) and started + entry.cooldown - now
 	local cooldown = DD:FormatCooldown(remaining, settings.cdFormat)
-	local alpha = cooldown and settings.cooldownMode == 'DIM' and .55 or 1
+	local alpha = cooldown and settings.cooldownMode == 'DIM' and 0.55 or 1
 	text:SetAlpha(alpha)
 	btn.icon:SetAlpha(alpha)
 	btn.rule:Hide()
@@ -467,7 +467,7 @@ local function StyleButton(btn, entry, settings, justify, width, started, now)
 		end
 		local limit = ceil(size)
 		if limit + labelWidth + E:Scale(GAP) > space then
-			limit = min(limit, space * .6)
+			limit = min(limit, space * 0.6)
 			if entry.detail and not btn.TooltipText then btn.TooltipText = entry.text .. '  ' .. entry.detail end
 		end
 		detail:SetWidth(limit)
@@ -477,7 +477,7 @@ local function StyleButton(btn, entry, settings, justify, width, started, now)
 		detail:Hide()
 		text:Point('RIGHT', btn, 'RIGHT', -right, 0)
 		if entry.title and not entry.ending and labelWidth + E:Scale(3 * GAP) < space then
-			btn.rule:SetColorTexture(color.r, color.g, color.b, .28)
+			btn.rule:SetColorTexture(color.r, color.g, color.b, 0.28)
 			btn.rule:SetPoint('LEFT', btn, 'LEFT', labelWidth + E:Scale(GAP), 0)
 			btn.rule:Point('RIGHT', btn, 'RIGHT', -right, 0)
 			btn.rule:Show()

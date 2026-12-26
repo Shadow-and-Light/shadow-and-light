@@ -206,7 +206,7 @@ function M:Arrange(axis, alignment)
 	for _, item in ipairs(items) do
 		local origin = selected[item.mover]
 		local at = position or bounds.low + (bounds.high - bounds.low - item.size) * alignment
-		if abs(at - item.start) > .001 then
+		if abs(at - item.start) > 0.001 then
 			local x, y = axis == 'x' and at or origin.x, axis == 'y' and at or origin.y
 			item.mover:ClearAllPoints()
 			item.mover:SetPoint('BOTTOMLEFT', UIParent, 'BOTTOMLEFT', x, y)

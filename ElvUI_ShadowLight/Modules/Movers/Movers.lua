@@ -156,7 +156,7 @@ function M:UpdateTools()
 	for _, button in ipairs(bar.arrange) do
 		local enabled = count >= 2 and (button.alignment or count >= 3 and self.bounds and self.bounds[button.axis].space >= 0)
 		button:SetEnabled(enabled and true or false)
-		button:SetAlpha(enabled and 1 or .4)
+		button:SetAlpha(enabled and 1 or 0.4)
 	end
 end
 
@@ -187,7 +187,7 @@ local function Rect(button, x, y, width, height, line)
 	local texture = button:CreateTexture(nil, 'OVERLAY')
 	texture:Size(width, height)
 	texture:Point('CENTER', x, y)
-	if line then texture:SetColorTexture(1, .82, 0) else texture:SetColorTexture(.9, .9, .9) end
+	if line then texture:SetColorTexture(1, 0.82, 0) else texture:SetColorTexture(0.9, 0.9, 0.9) end
 end
 
 local function ArrangeButton(bar, x, label, axis, alignment)
@@ -201,12 +201,12 @@ local function ArrangeButton(bar, x, label, axis, alignment)
 		end
 	elseif axis == 'x' then
 		Rect(button, 0, 3, 12, 4)
-		Rect(button, (alignment - .5) * 6, -3, 6, 4)
-		Rect(button, (alignment - .5) * 14, 0, 1, 15, true)
+		Rect(button, (alignment - 0.5) * 6, -3, 6, 4)
+		Rect(button, (alignment - 0.5) * 14, 0, 1, 15, true)
 	else
 		Rect(button, -3, 0, 4, 12)
-		Rect(button, 3, (alignment - .5) * 6, 4, 6)
-		Rect(button, 0, (alignment - .5) * 14, 15, 1, true)
+		Rect(button, 3, (alignment - 0.5) * 6, 4, 6)
+		Rect(button, 0, (alignment - 0.5) * 14, 15, 1, true)
 	end
 end
 
@@ -221,10 +221,10 @@ local function CreateTools(bar)
 	bar.undo.Text:SetText(L["SNL_MOVER_UNDO"])
 	bar.redo.Text:SetText(L["SNL_MOVER_REDO"])
 	ArrangeButton(bar, 122, L["SNL_MOVER_LEFT"], 'x', 0)
-	ArrangeButton(bar, 153, L["SNL_MOVER_CENTER"], 'x', .5)
+	ArrangeButton(bar, 153, L["SNL_MOVER_CENTER"], 'x', 0.5)
 	ArrangeButton(bar, 184, L["SNL_MOVER_RIGHT"], 'x', 1)
 	ArrangeButton(bar, 220, L["SNL_MOVER_TOP"], 'y', 1)
-	ArrangeButton(bar, 251, L["SNL_MOVER_MIDDLE"], 'y', .5)
+	ArrangeButton(bar, 251, L["SNL_MOVER_MIDDLE"], 'y', 0.5)
 	ArrangeButton(bar, 282, L["SNL_MOVER_BOTTOM"], 'y', 0)
 	ArrangeButton(bar, 321, L["SNL_MOVER_SPACE_X"], 'x')
 	ArrangeButton(bar, 352, L["SNL_MOVER_SPACE_Y"], 'y')

@@ -56,11 +56,11 @@ end
 function Progress:AddProgress(label, row)
 	local value = Fraction(row)
 	if row.unknown or row.killed == 0 then
-		DT.tooltip:AddDoubleLine(label, value, 1, 1, 1, .65, .65, .65)
+		DT.tooltip:AddDoubleLine(label, value, 1, 1, 1, 0.65, 0.65, 0.65)
 	elseif row.killed == row.total then
-		DT.tooltip:AddDoubleLine(label, value, 1, 1, 1, .3, 1, .3)
+		DT.tooltip:AddDoubleLine(label, value, 1, 1, 1, 0.3, 1, 0.3)
 	else
-		DT.tooltip:AddDoubleLine(label, value, 1, 1, 1, 1, .82, 0)
+		DT.tooltip:AddDoubleLine(label, value, 1, 1, 1, 1, 0.82, 0)
 	end
 end
 

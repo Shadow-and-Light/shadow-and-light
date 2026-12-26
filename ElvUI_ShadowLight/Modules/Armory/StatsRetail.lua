@@ -107,7 +107,7 @@ function View:LayoutNative(layout, refreshed)
 	layout.extra:SetPoint('TOPLEFT', content, 'TOPLEFT', 0, -offset)
 	layout.extra:SetPoint('TOPRIGHT', content, 'TOPRIGHT', 0, -offset)
 	local height = offset + layout.bottom + E:Scale(8)
-	if math.abs(content:GetHeight() - height) > .01 then
+	if math.abs(content:GetHeight() - height) > 0.01 then
 		content:SetHeight(height)
 		layout.box:FullUpdate(ScrollBoxConstants.UpdateImmediately)
 	end

@@ -147,7 +147,7 @@ function Armory.NameAndDetails()
 	trim.args.enable = ACH:Toggle(L['Enable'], nil, 2, nil, nil, 'full', nil, nil, LineDisabled)
 	trim.args.texture = ACH:Select(L['Texture'], nil, 3, Armory.DecorationTextures, nil, 1.25, nil, nil, TrimDisabled)
 	trim.args.length = ACH:Range(L['Length'], nil, 4, { min = 20, max = 180, step = 1 }, nil, nil, nil, TrimDisabled)
-	trim.args.alpha = ACH:Range(L['Alpha'], nil, 5, { min = 0, max = 1, step = .01, isPercent = true }, nil, nil, nil, TrimDisabled)
+	trim.args.alpha = ACH:Range(L['Alpha'], nil, 5, { min = 0, max = 1, step = 0.01, isPercent = true }, nil, nil, nil, TrimDisabled)
 	return group
 end
 
@@ -390,7 +390,7 @@ function Armory.Stats()
 	})
 	if not (E.TBC or E.Wrath) then
 		appearance.args.rowShading = ACH:Toggle(L["SNL_STATS_ROW_SHADING"], nil, 1)
-		appearance.args.shadingOpacity = ACH:Range(L["SNL_STATS_SHADE_OPACITY"], nil, 2, { min = 0, max = 1, step = .05, isPercent = true }, nil, nil, nil, function(info)
+		appearance.args.shadingOpacity = ACH:Range(L["SNL_STATS_SHADE_OPACITY"], nil, 2, { min = 0, max = 1, step = 0.05, isPercent = true }, nil, nil, nil, function(info)
 			return StatsDisabled(info) or not E.db.snl.armory.character.stats.rowShading
 		end)
 		appearance.args.secondRow = ACH:Spacer(3, 'full')
@@ -419,7 +419,7 @@ function Armory.Stats()
 	group.args.headers = StatAppearance(L["SNL_STATS_HEADERS"], 8)
 	group.args.headers.args.colorSpacer = ACH:Spacer(3.5, 'full')
 	group.args.headers.args.classColor = ACH:Toggle(L['Class Color'], nil, 5, nil, nil, nil, nil, nil, AppearanceDisabled)
-	group.args.headers.args.classLightness = ACH:Range(L["SNL_STATS_CLASS_LIGHTNESS"], nil, 6, { min = 0, max = 1, step = .05, isPercent = true }, nil, nil, nil, AppearanceDisabled, function()
+	group.args.headers.args.classLightness = ACH:Range(L["SNL_STATS_CLASS_LIGHTNESS"], nil, 6, { min = 0, max = 1, step = 0.05, isPercent = true }, nil, nil, nil, AppearanceDisabled, function()
 		return not E.db.snl.armory.character.stats.headers.classColor
 	end)
 	group.args.headers.args.color.disabled = function(info)

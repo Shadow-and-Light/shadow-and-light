@@ -19,8 +19,8 @@ function Style:Shade(texture, side, opacity)
 		shades[texture] = shade
 	end
 	if shadeOpacity ~= opacity then
-		shadeEdge = shadeEdge or CreateColor(.8, .8, .8, 0)
-		shadeCenter = CreateColor(.8, .8, .8, .25 * opacity)
+		shadeEdge = shadeEdge or CreateColor(0.8, 0.8, 0.8, 0)
+		shadeCenter = CreateColor(0.8, 0.8, 0.8, 0.25 * opacity)
 		shadeOpacity = opacity
 	end
 	local left = side == 'RIGHT'
@@ -39,7 +39,7 @@ end
 
 local function ColumnLabelSize(settings)
 	if GetAverageItemLevel and settings.display == 'LARGE' and settings.mode == 'both' and settings.labeledColumns then
-		return math.max(9, math.min(12, math.floor(settings.fontSize * .65 + .5)))
+		return math.max(9, math.min(12, math.floor(settings.fontSize * 0.65 + 0.5)))
 	end
 end
 
@@ -231,12 +231,12 @@ local function Header(row, config)
 		length = left and width - text - E:Scale(38) or (math.min(width, E:Scale(174)) - text) / 2 - E:Scale(12)
 	end
 	if length < E:Scale(6) or (align and text > width - 2 * inset) then return HideTrim(title, trim) end
-	local r, g, b, a = .75, .8, .85, 1
+	local r, g, b, a = 0.75, 0.8, 0.85, 1
 	if settings.enable then
 		local c = tint or settings.color
 		r, g, b, a = c.r, c.g, c.b, settings.color.a
 	elseif ornate then
-		r, g, b = .94, .77, .44
+		r, g, b = 0.94, 0.77, 0.44
 	end
 	-- Forever can visit each visible pooled header on every scroll update.
 	trim = trim or CreateTrim(row, title)
@@ -257,9 +257,9 @@ local function Header(row, config)
 	end
 	trim.length, trim.left, trim.style = length, left, style
 	trim.tint = { r, g, b, a }
-	local edge, center = CreateColor(r, g, b, 0), CreateColor(r, g, b, a * .6)
+	local edge, center = CreateColor(r, g, b, 0), CreateColor(r, g, b, a * 0.6)
 	if underline then
-		center = CreateColor(r, g, b, a * .2)
+		center = CreateColor(r, g, b, a * 0.2)
 		edge = center
 	end
 	for i, side in ipairs(trim) do
@@ -295,7 +295,7 @@ end
 
 local function LevelColor(mode, color, equipped, overall, r, g, b)
 	if mode == 'CLASS' then
-		local tint = ClassAccent(.65) or color
+		local tint = ClassAccent(0.65) or color
 		return tint.r, tint.g, tint.b
 	elseif mode == 'GRADIENT' and equipped and overall and overall > 0 then
 		-- oUF returns every color stop at zero. Pass only the first RGB triple.
@@ -318,7 +318,7 @@ local function FitLevelText(row, compact)
 		-- A long localized label should still leave room for both numbers.
 		label:SetTextScale(1)
 		local labelWidth = label:GetStringWidth()
-		local available = math.max(width * .4, width - needed)
+		local available = math.max(width * 0.4, width - needed)
 		if labelWidth > available then label:SetTextScale(available / labelWidth) end
 		width = width - math.min(labelWidth, available)
 	end
@@ -337,7 +337,7 @@ local function CreateColumns(row)
 	divider:Width(1)
 	divider:Point('TOP', columns, 'TOP', 0, -2)
 	divider:Point('BOTTOM', columns, 'BOTTOM', 0, 2)
-	divider:SetColorTexture(1, 1, 1, .2)
+	divider:SetColorTexture(1, 1, 1, 0.2)
 	columns:Hide()
 	row.snlColumns = columns
 	return columns
@@ -362,8 +362,8 @@ local function LayoutColumns(row, settings, offset)
 	layout:ApplyTextFont(columns.overallValue, settings, settings.fontSize)
 	layout:ApplyTextFont(columns.equippedLabel, settings, size)
 	layout:ApplyTextFont(columns.overallLabel, settings, size)
-	columns.equippedLabel:SetTextColor(.75, .78, .82)
-	columns.overallLabel:SetTextColor(.75, .78, .82)
+	columns.equippedLabel:SetTextColor(0.75, 0.78, 0.82)
+	columns.overallLabel:SetTextColor(0.75, 0.78, 0.82)
 	columns.equippedLabel:SetText(L["SNL_DT_EQUIPPED"])
 	columns.overallLabel:SetText(L["SNL_DT_OVERALL"])
 end

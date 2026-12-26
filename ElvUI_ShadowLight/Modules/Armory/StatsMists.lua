@@ -130,7 +130,7 @@ local function LayoutCategory(category, active, refresh)
 		header = category:CreateTexture(nil, 'BACKGROUND')
 		header:Point('TOPLEFT', category, 'TOPLEFT', 1, -1)
 		header:Point('TOPRIGHT', category, 'TOPRIGHT', -1, -1)
-		header:SetColorTexture(0, 0, 0, .35)
+		header:SetColorTexture(0, 0, 0, 0.35)
 		headers[category] = header
 	end
 	if show then header:SetHeight(category.NameText:GetHeight() + E:Scale(4)) end

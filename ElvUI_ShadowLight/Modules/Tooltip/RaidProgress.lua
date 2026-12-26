@@ -8,7 +8,7 @@ local UnitGUID, UnitIsPlayer, UnitCanAttack = UnitGUID, UnitIsPlayer, UnitCanAtt
 local CanInspect, CheckInteractDistance = CanInspect, CheckInteractDistance
 local GetComparisonStatistic = GetComparisonStatistic
 local GetTime, InCombatLockdown = GetTime, InCombatLockdown
-local hoverDelay, requestInterval, requestTimeout = .35, 2, 5
+local hoverDelay, requestInterval, requestTimeout = 0.35, 2, 5
 local cacheLimit, cacheDuration, retryDelay = 40, 600, 5
 local cache, order = {}, Progress:RaidOrder()
 local hooked, changing, pending, waiting, displayed, selection
@@ -109,7 +109,7 @@ local function AddLines(guid, data)
 	displayed = guid
 	if not data.ids then
 		if E.db.snl.tooltip.raidProgress.modifier == 'ALWAYS' then return end
-		tooltip:AddDoubleLine(L['SNL_DT_RAID_PROGRESS'], L['SNL_DT_UNAVAILABLE'], 1, .82, 0, .65, .65, .65)
+		tooltip:AddDoubleLine(L['SNL_DT_RAID_PROGRESS'], L['SNL_DT_UNAVAILABLE'], 1, 0.82, 0, 0.65, 0.65, 0.65)
 		return true
 	end
 
@@ -162,7 +162,7 @@ end
 
 local function Schedule()
 	local delay = math.max(waiting.after, nextRequest) - GetTime()
-	waiting.timer = C_Timer.NewTimer(math.max(.01, delay), Request)
+	waiting.timer = C_Timer.NewTimer(math.max(0.01, delay), Request)
 end
 
 -- Blizzard has one comparison unit. Only clear a request that is still ours.

@@ -169,7 +169,7 @@ local function IssueRow(slot, warning, damaged, showIcons)
 	if damaged then
 		issues[#issues + 1] = string.format(L["SNL_DT_GEAR_REPAIR"], math.floor(slot.durability.percent))
 	end
-	DT.tooltip:AddDoubleLine(ItemLabel(slot), table.concat(issues, '  '), 1, 1, 1, 1, .7, .25)
+	DT.tooltip:AddDoubleLine(ItemLabel(slot), table.concat(issues, '  '), 1, 1, 1, 1, 0.7, 0.25)
 end
 
 local function GearChecks(gear, warnings, showIcons, issuesOnly, summary)
@@ -212,9 +212,9 @@ local function GearChecks(gear, warnings, showIcons, issuesOnly, summary)
 	end
 	if issuesOnly then
 		if not (enchantsKnown and socketsKnown and durabilityKnown) then
-			DT.tooltip:AddLine(L["SNL_DT_GEAR_INCOMPLETE"], .7, .8, .9)
+			DT.tooltip:AddLine(L["SNL_DT_GEAR_INCOMPLETE"], 0.7, 0.8, 0.9)
 		elseif enchants + sockets + damaged == 0 then
-			DT.tooltip:AddLine(L["SNL_DT_GEAR_CLEAR"], .3, 1, .3)
+			DT.tooltip:AddLine(L["SNL_DT_GEAR_CLEAR"], 0.3, 1, 0.3)
 		end
 		if not summary then return end
 		DT.tooltip:AddLine(' ')

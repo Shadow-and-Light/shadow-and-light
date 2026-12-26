@@ -151,16 +151,16 @@ function FL:ShowRow(button, account, friend, card)
 	end
 
 	local color = db[status]
-	view.edge:SetColorTexture(color.r, color.g, color.b, .9)
+	view.edge:SetColorTexture(color.r, color.g, color.b, 0.9)
 	view.edge:SetShown(db.statusStyle ~= 'BLIZZARD')
-	view.tint:SetColorTexture(color.r, color.g, color.b, .085)
+	view.tint:SetColorTexture(color.r, color.g, color.b, 0.085)
 	view.tint:SetShown(db.statusStyle == 'TINT')
 	if status == 'offline' then
-		view.title:SetTextColor(.65, .68, .72)
+		view.title:SetTextColor(0.65, 0.68, 0.72)
 	else
 		view.title:SetTextColor(1, 1, 1)
 	end
-	view.info:SetTextColor(.77, .82, .87)
+	view.info:SetTextColor(0.77, 0.82, 0.87)
 
 	local gap = card and 3 or 0
 	local nameY = detail and db.info.fontSize + gap or (db.info.fontSize + gap) / 2

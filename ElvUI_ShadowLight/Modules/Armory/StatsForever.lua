@@ -40,7 +40,7 @@ function View:CreateStatRow(layout, index, offset)
 	row:SetPoint('TOPRIGHT', layout.extra, 'TOPRIGHT', 0, -offset)
 	row.Background:SetShown(index % 2 == 1)
 	if layout.skinned then
-		row.Background:SetColorTexture(1, 1, 1, .1)
+		row.Background:SetColorTexture(1, 1, 1, 0.1)
 		row.Background:SetAlpha(1)
 		row.Background:ClearAllPoints()
 		row.Background:SetAllPoints()

@@ -10,7 +10,7 @@ function View:ShowData(data)
 	tooltip:ClearLines()
 	local id = data and data.ids and data.ids[button.page]
 	if id then
-		tooltip:AddDoubleLine(Progress:RaidName(id), Compare:Counts(data, id, nil, true), 1, .82, 0, 1, 1, 1)
+		tooltip:AddDoubleLine(Progress:RaidName(id), Compare:Counts(data, id, nil, true), 1, 0.82, 0, 1, 1, 1)
 		tooltip:AddLine(' ')
 		for i, boss in ipairs(Progress.raids[id].bosses) do
 			tooltip:AddDoubleLine(Progress:BossName(boss), Compare:Counts(data, id, i, true), 1, 1, 1, 1, 1, 1)
