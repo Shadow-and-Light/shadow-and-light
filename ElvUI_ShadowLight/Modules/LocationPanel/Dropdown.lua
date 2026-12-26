@@ -493,10 +493,11 @@ function SNL:DropdownList(list, frame, customWidth, justify, page, started)
 		return false, 'combat'
 	end
 	local settings = E.db.snl.locationPanel.travel
-	local padding = 2 * E:Scale(PADDING)
+	local inset = E:Scale(PADDING)
 	local visible, pages = MenuPage(list, frame, customWidth, justify, page, settings)
 	local width = MenuWidth(frame, list, pages, settings, customWidth)
-	local now, ticking, height = GetTime(), false, padding
+	local rowWidth, offset = width - 2 * inset, inset
+	local now, ticking = GetTime(), false
 	frame.snlDropdownStarted = started or now
 	frame:SetWidth(width)
 
@@ -515,25 +516,19 @@ function SNL:DropdownList(list, frame, customWidth, justify, page, started)
 		if entry.secure then
 			SetAction(btn, entry.secure)
 		end
-		StyleButton(btn, entry, settings, justify, width - padding, frame.snlDropdownStarted, now)
+		StyleButton(btn, entry, settings, justify, rowWidth, frame.snlDropdownStarted, now)
 		if btn.expires then ticking = true end
-		local size = RowHeight(entry, settings)
-		btn:Height(size)
-		height = height + E:Scale(size)
-		if i == 1 then
-			btn:Point('TOPLEFT', frame, 'TOPLEFT', PADDING, -PADDING)
-			btn:Point('TOPRIGHT', frame, 'TOPRIGHT', -PADDING, -PADDING)
-		else
-			local previous = frame.buttons[i - 1]
-			local gap = entry.title and GAP or 0
-			height = height + E:Scale(gap)
-			btn:Point('TOPLEFT', previous, 'BOTTOMLEFT', 0, -gap)
-			btn:Point('TOPRIGHT', previous, 'BOTTOMRIGHT', 0, -gap)
-		end
+
+		-- Keep long teleport lists free of anchor chains between secure buttons.
+		if i > 1 and entry.title then offset = offset + E:Scale(GAP) end
+		local height = E:Scale(RowHeight(entry, settings))
+		btn:SetSize(rowWidth, height)
+		btn:SetPoint('TOPLEFT', frame, 'TOPLEFT', inset, -offset)
+		offset = offset + height
 		btn:Show()
 	end
 
-	frame:SetHeight(height)
+	frame:SetHeight(offset + inset)
 	frame.cooldownElapsed = 0
 	frame:SetScript('OnUpdate', ticking and OnUpdate or nil)
 end

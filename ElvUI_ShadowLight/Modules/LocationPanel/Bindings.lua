@@ -2,7 +2,8 @@ local SNL, T, E, L = unpack(ElvUI_ShadowLight)
 local LP = SNL.LocationPanel
 local Text = T.PublicText
 
-local format = string.format
+local _G, format = _G, string.format
+local OpenWorldMap, ToggleFrame = C_Map and C_Map.OpenWorldMap, ToggleFrame
 local IsShiftKeyDown, IsControlKeyDown, IsAltKeyDown = IsShiftKeyDown, IsControlKeyDown, IsAltKeyDown
 local ChooseBoxForSend = ChatFrameUtil and ChatFrameUtil.ChooseBoxForSend or ChatEdit_ChooseBoxForSend
 local ActivateChat = ChatFrameUtil and ChatFrameUtil.ActivateChat or ChatEdit_ActivateChat
@@ -79,7 +80,15 @@ function LP:OnClick(button)
 	if not LP:CanUsePanelAction(key, map, x, y) then return end
 	LP.HideLocationTooltip()
 	if key == 'map' then
-		E:ToggleWorldMap()
+		if E.ToggleWorldMap then return E:ToggleWorldMap() end
+		-- ElvUI 16.04 predates the map helper.
+		if E:AlertCombat() then return end
+		local frame = _G.WorldMapFrame
+		if OpenWorldMap and (not frame or not frame:IsShown()) then
+			OpenWorldMap()
+		elseif frame then
+			ToggleFrame(frame)
+		end
 	elseif key == 'travel' then
 		LP:PopulateDropdown(true)
 	elseif key == 'link' then
