@@ -109,7 +109,7 @@ local assets = {
 		['Worgen'] = 'Worgen.tga',
 		['ZandalariTroll'] = 'ZandalariTroll.tga',
 	},
-	['AFK/Races/faceted'] = {
+	['AFK/Races/stylized'] = {
 		['BloodElf'] = 'BloodElf.tga',
 		['DarkIronDwarf'] = 'DarkIronDwarf.tga',
 		['Dracthyr'] = 'Dracthyr.tga',
@@ -225,7 +225,7 @@ function S:GetArtworkStyles(kind)
 	end
 	local folder = folders[kind]
 	if folder then
-		for _, style in ipairs({ 'original', 'alternative', 'sltheme', 'releaf-flat', 'blizzard', 'faceted', 'benikui' }) do
+		for _, style in ipairs({ 'original', 'alternative', 'sltheme', 'releaf-flat', 'blizzard', 'stylized', 'benikui' }) do
 			if assets[folder .. '/' .. style] then
 				styles[style] = style
 			end

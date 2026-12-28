@@ -386,7 +386,7 @@ local function configTable()
 	end
 	local kinds = { class = L['Class'], race = L['Race'], faction = L['SNL_AFK_FACTION_LOGO'], crest = L['SNL_AFK_FACTION_CREST'], expansion = L['Expansion'], slLogo = 'Shadow & Light', elvuiLogo = 'ElvUI', benikuiLogo = 'BenikUI', merauiLogo = 'MerathilisUI', custom = L['Custom'] }
 	local expansions = { classic = 'Classic', tbc = 'The Burning Crusade', wotlk = 'Wrath of the Lich King', cata = 'Cataclysm', mop = 'Mists of Pandaria', wod = 'Warlords of Draenor', legion = 'Legion', bfa = 'Battle for Azeroth', sl = 'Shadowlands', df = 'Dragonflight' }
-	local styles = { original = L['Default'], alternative = L['Alternative'], sltheme = 'S&L', ['releaf-flat'] = 'Releaf Flat', blizzard = 'Blizzard', faceted = 'Faceted', benikui = 'BenikUI', elvui = 'ElvUI', elvuiTop = L['SNL_AFK_ELVUI_LOGO_TOP'], elvuiBottom = L['SNL_AFK_ELVUI_LOGO_BOTTOM'] }
+	local styles = { original = L['Default'], alternative = L['Alternative'], sltheme = 'S&L', ['releaf-flat'] = 'Releaf Flat', blizzard = 'Blizzard', stylized = 'Stylized', benikui = 'BenikUI', elvui = 'ElvUI', elvuiTop = L['SNL_AFK_ELVUI_LOGO_TOP'], elvuiBottom = L['SNL_AFK_ELVUI_LOGO_BOTTOM'] }
 	E.Options.args.snl.args.modules.args.afk.args.graphics = ACH:Group(L['SNL_AFK_ARTWORK'], L['SNL_AFK_ARTWORK_DESC'], 7, 'tab', GetGraphic, SetGraphic, Disabled)
 	E.Options.args.snl.args.modules.args.afk.args.graphics.args.editorRow = ACH:Spacer(6.5, 'full')
 	E.Options.args.snl.args.modules.args.afk.args.graphics.args.toolbarRow = ACH:Spacer(4.5, 'full')
