@@ -78,7 +78,8 @@ function LP:AppearanceOptions(args, setPanel)
 	if LP.classHall then
 		panel.orderhallhide = ACH:Toggle(L['Hide In Class Hall'], nil, 2)
 	end
-	panel.spacer = ACH:Spacer(3, 'full')
+	panel.mouseover = ACH:Toggle(L['Mouseover'], nil, 3)
+	panel.spacer = ACH:Spacer(3.5, 'full')
 	panel.template = ACH:Select(L['Template'], nil, 4, { Default = DEFAULT, Transparent = L['Transparent'], NoBackdrop = L['NoBackdrop'] })
 	panel.compact = ACH:Toggle(L['SNL_LOCATION_COMPACT'], L['SNL_LOCATION_COMPACT_DESC'], 5, nil, nil, nil, nil, nil, function()
 		return Disabled() or not E.db.snl.locationPanel.coords.enable

@@ -686,6 +686,7 @@ P.snl = {
 		compact = false,
 		combathide = false,
 		orderhallhide = false,
+		mouseover = false,
 		coords = {
 			format = '%.0f',
 			enable = true,

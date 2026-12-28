@@ -117,10 +117,28 @@ local function LocationText(map, reaction)
 	return display
 end
 
+-- Clicks can dismiss the tooltip while the cursor is still over the panel.
+local mouseOwner
+
+local function UpdateAlpha()
+	local visible = not LP.hidden and (not LP.db.mouseover or mouseOwner)
+	LP.frame:SetAlpha(visible and 1 or 0)
+end
+
 local function OnEnter(owner)
+	mouseOwner = owner
+	if LP.db.mouseover then UpdateAlpha() end
 	if LP.hidden or not LP.db.enable or (LP.Menu1 and (LP.Menu1:IsShown() or LP.Menu2:IsShown())) then return end
 	LP.hovered = owner
 	LP:ShowLocationTooltip(owner)
+end
+
+local function OnLeave(owner)
+	if mouseOwner == owner then
+		mouseOwner = nil
+		if LP.db.mouseover then UpdateAlpha() end
+	end
+	LP.HideLocationTooltip(owner)
 end
 
 local function CreatePanel(name, parent)
@@ -128,7 +146,7 @@ local function CreatePanel(name, parent)
 	frame:EnableMouse(true)
 	frame:SetScript('OnMouseUp', LP.OnClick)
 	frame:SetScript('OnEnter', OnEnter)
-	frame:SetScript('OnLeave', LP.HideLocationTooltip)
+	frame:SetScript('OnLeave', OnLeave)
 	frame.Text = frame:CreateFontString(nil, 'BORDER')
 	frame.Text:Point('CENTER')
 	frame.Text:SetWordWrap(false)
@@ -272,7 +290,7 @@ function LP:PLAYER_REGEN_DISABLED()
 	if LP.db.combathide then
 		LP.HideLocationTooltip()
 		LP.hidden = true
-		LP.frame:SetAlpha(0)
+		UpdateAlpha()
 	elseif LP.inInstance then
 		LP:UpdateInstance()
 	end
@@ -287,11 +305,10 @@ function LP:UNIT_AURA(_, unit)
 		if (not E:IsSecretValue(inOrderHall) and inOrderHall == true) or (LP.db.combathide and InCombatLockdown()) then
 			LP.HideLocationTooltip()
 			LP.hidden = true
-			LP.frame:SetAlpha(0)
 		else
 			LP.hidden = false
-			LP.frame:SetAlpha(1)
 		end
+		UpdateAlpha()
 	end
 end
 
@@ -326,6 +343,7 @@ function LP:ForUpdateAll()
 			LP:UnregisterEvent(event)
 		end
 		if LP.frame then
+			mouseOwner = nil
 			LP.frame:SetScript('OnUpdate', nil)
 			LP.frame:Hide()
 			E:DisableMover(LP.frame.mover:GetName())
@@ -342,7 +360,7 @@ function LP:ForUpdateAll()
 	LP:Template()
 	LP:UpdateInstance()
 	LP:UpdateCoords(LP.db.throttle)
-	LP.frame:SetAlpha(1)
+	UpdateAlpha()
 	LP.frame:Show()
 	E:EnableMover(LP.frame.mover:GetName())
 	LP.frame:SetScript('OnUpdate', LP.UpdateCoords)
