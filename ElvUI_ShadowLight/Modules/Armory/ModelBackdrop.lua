@@ -83,7 +83,9 @@ function Backdrop:Sync()
 		local config = armory and armory[key] and armory[key].modelStyle
 		local root = _G[which .. 'Frame']
 		local view = SNL.ArmoryModelStyleView
-		local whole = config and view and view:UsesFrame(config.coverage)
+		local onRoot = config and view and view:HasWholeBackground(which, root)
+		local drawn = onRoot or (config and view and view:HasWholeBackground(which, _G[which == 'Character' and 'PaperDollFrame' or 'InspectPaperDollFrame']))
+		local whole = drawn or (config and view and view:UsesFrame(config.coverage))
 		local eligible = config
 			and (config.hideModelBackdrop == true or whole)
 			and SNL:GetArmoryElementStatus(which, 'modelStyle')
@@ -100,8 +102,6 @@ function Backdrop:Sync()
 		if eligible and whole and config.enable == true then
 			-- Render checks the entire frame tree before showing the artwork.
 			-- Between renders only the native regions we adjust need checking.
-			local onRoot = view:HasWholeBackground(which, root)
-			local drawn = onRoot or view:HasWholeBackground(which, _G[which == 'Character' and 'PaperDollFrame' or 'InspectPaperDollFrame'])
 			local caps = not drawn and view:GetCapabilities(which, root)
 			if drawn or (caps.background and caps.frame and caps.layoutAvailable) then
 				-- Lease only known scenery and covering fills. Actor, controls and

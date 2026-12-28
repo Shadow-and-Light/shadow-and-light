@@ -127,6 +127,7 @@ local function Foreground(root, model, area, prefix)
 		end
 	end
 	local visited, count = {}, 0
+	local buttonOverlap = false
 	local function Visit(frame, depth)
 		if visited[frame] or depth > 10 then
 			return false
@@ -153,7 +154,12 @@ local function Foreground(root, model, area, prefix)
 				if Read(region, 'IsObjectType', 'FontString') == true and Read(region, 'IsShown') ~= false then
 					local rect = Rect(region)
 					if not rect or Intersects(rect, area) then
-						return false
+						-- A textured button can inherit an empty, unmeasurable label.
+						-- Keep the button above the art even when its label is blank.
+						if Read(frame, 'IsObjectType', 'Button') ~= true then
+							return false
+						end
+						buttonOverlap = true
 					end
 				end
 			end
@@ -169,7 +175,10 @@ local function Foreground(root, model, area, prefix)
 		end
 		return true
 	end
-	return Visit(root, 1)
+	if Visit(root, 1) then
+		return not buttonOverlap, buttonOverlap
+	end
+	return false
 end
 
 local function Areas(which, root, model)
@@ -275,7 +284,7 @@ local function WholeSafe(root, model, area)
 	return Visit(root, 1)
 end
 
-local function FrameBounds(root, model, config, panel, content)
+local function FrameBounds(root, model, config, panel, content, placed)
 	local reference = Rect(panel and panel.paper or root)
 	if not reference or not panel or not Rect(model) then
 		return nil, 'artwork-geometry-unavailable'
@@ -303,6 +312,8 @@ local function FrameBounds(root, model, config, panel, content)
 		local top = math.min(height - scale, Number(config.areaTop, 0, 0, 1200) * scale)
 		local bottom = math.min(height - top - scale, Number(config.areaBottom, 0, 0, 1200) * scale)
 		area = { l = area.l + left, r = area.r - right, t = area.t - top, b = area.b + bottom }
+	end
+	if placed or config.coverage == 'CUSTOM' then
 		return (area.l - reference.l) / scale, (reference.r - area.r) / scale, (reference.t - area.t) / scale, (area.b - reference.b) / scale, (area.r - area.l) / scale, (area.t - area.b) / scale, backing
 	end
 	local width = Number(config.artWidth, 0, 0, 1200) * scale
@@ -343,9 +354,13 @@ function Layout:GetCapabilities(which, root, model)
 	local m, equipment, _, prefix, panel = Areas(which, root, model)
 	panel = panel or Panel(root)
 	local frame = panel ~= nil and Rect(root) ~= nil and Rect(model) ~= nil and WholeSafe(root, model, panel)
+	local foreground, buttonOverlap
+	if m then
+		foreground, buttonOverlap = Foreground(root, model, equipment, prefix)
+	end
 	local value = {
 		placement = m ~= nil,
-		equipment = m ~= nil and Foreground(root, model, equipment, prefix),
+		equipment = m ~= nil and (foreground or (buttonOverlap and frame) or false),
 		content = m ~= nil and frame,
 		frame = frame,
 	}
@@ -419,8 +434,13 @@ function Layout:Bounds(which, root, model, config)
 	t = math.min(content.t, math.max(content.b + height, t))
 	local result = { l = l, r = l + width, t = t, b = t - height }
 	local extends = result.l < m.l - 0.01 or result.r > m.r + 0.01 or result.t > m.t + 0.01 or result.b < m.b - 0.01
-	if extends and not Foreground(root, model, result, prefix) then
-		return nil, 'artwork-layer-unavailable'
+	if extends then
+		local foreground, buttonOverlap = Foreground(root, model, result, prefix)
+		if buttonOverlap and coverage == 'EQUIPMENT' then
+			return FrameBounds(root, model, config, panel, result, true)
+		elseif not foreground then
+			return nil, 'artwork-layer-unavailable'
+		end
 	end
 	return (result.l - m.l) / scale, (m.r - result.r) / scale, (m.t - result.t) / scale, (result.b - m.b) / scale, width / scale, height / scale
 end

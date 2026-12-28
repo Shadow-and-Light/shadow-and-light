@@ -197,7 +197,7 @@ function View:HasWholeBackground(which, frame)
 	local config = key and armory[key] and armory[key].modelStyle
 	return config
 			and config.enable
-			and self:UsesFrame(config.coverage)
+			and (self:UsesFrame(config.coverage) or config.coverage == 'EQUIPMENT')
 			and entry
 			and entry.target == frame
 			and entry.background
@@ -534,6 +534,12 @@ function View:Render(which, frame)
 	end
 	local model = target
 	local whole = self:UsesFrame(config.coverage)
+	local left, right, top, bottom, width, height, panel = Bounds(which, frame, whole and frame or model, config, model)
+	if left == nil then
+		self:Hide(key)
+		return false, right
+	end
+	whole = whole or panel ~= nil
 	if whole then
 		if Query(model, 'IsVisible') ~= true then
 			self:Hide(key)
@@ -555,16 +561,11 @@ function View:Render(which, frame)
 			paper:HookScript('OnShow', function()
 				local current = E.db.snl.armory[key]
 				local style = current and current.modelStyle
-				if style and style.enable and self:UsesFrame(style.coverage) and SNL:GetArmoryElementStatus(which, 'modelStyle') and SNL.Armory then
+				if style and style.enable and (self:UsesFrame(style.coverage) or style.coverage == 'EQUIPMENT') and SNL:GetArmoryElementStatus(which, 'modelStyle') and SNL.Armory then
 					SNL.Armory:ForUpdateAll()
 				end
 			end)
 		end
-	end
-	local left, right, top, bottom, width, height, panel = Bounds(which, frame, target, config, model)
-	if left == nil then
-		self:Hide(key)
-		return false, right
 	end
 	-- Legacy paper dolls already paint stone at BACKGROUND -8. Draw on
 	-- that same frame so the stone stays visible around and through the art.
