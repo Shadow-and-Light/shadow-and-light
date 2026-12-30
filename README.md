@@ -2,7 +2,7 @@
 
 Shadow & Light (S&L) is an ElvUI plugin with custom Armory layouts, AFK themes and a travel menu. Keep your layout and enable just the features you want.
 
-**Requires [ElvUI](https://tukui.org/elvui) 16.04 or newer.** Type `/ec` and select **Shadow & Light**.
+**Requires [ElvUI](https://tukui.org/elvui) 16.05 or newer.** Type `/ec` and select **Shadow & Light**.
 
 ## Armory Mode
 
