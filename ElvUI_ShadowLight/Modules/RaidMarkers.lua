@@ -141,7 +141,7 @@ local function Create()
 		-- independent of ActionButtonUseKeyDown. No hidden keybinding buttons.
 		button:RegisterForClicks('AnyUp')
 		button:SetAttribute('useOnKeyDown', false)
-		button:SetAttribute('unit', 'target')
+		button:SetAttribute('unit1', 'target')
 		button.icon = button:CreateTexture(nil, 'ARTWORK')
 		button.icon:Point('TOPLEFT', button, 'TOPLEFT', 2, -2)
 		button.icon:Point('BOTTOMRIGHT', button, 'BOTTOMRIGHT', -2, 2)
