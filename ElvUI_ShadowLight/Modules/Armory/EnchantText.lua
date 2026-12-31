@@ -1,4 +1,5 @@
 local SNL, _, E = unpack(ElvUI_ShadowLight)
+local utf8sub = string.utf8sub
 local Text = { MAX_RULES = 100 }
 SNL.ArmoryEnchantText = Text
 local clients = { retail = true, classic = true, tbc = true, wrath = true, cata = true, mists = true, forever = true }
@@ -17,8 +18,9 @@ local locales = {
 	zhTW = true,
 }
 local qualityPattern = '|A:Professions%-[^|]-Quality[^|]-|a'
+-- Locale-dependent Lua control and whitespace classes can match individual UTF-8 bytes.
 local function String(value, maximum, empty)
-	return not E:IsSecretValue(value) and type(value) == 'string' and #value <= maximum and (empty or value ~= '') and not value:find('[%c]')
+	return not E:IsSecretValue(value) and type(value) == 'string' and #value <= maximum and (empty or value ~= '') and not value:find('[%z\1-\31\127]')
 end
 local function ID(value)
 	if E:IsSecretValue(value) then
@@ -63,8 +65,28 @@ function Text:ValidateRule(rule)
 	return true
 end
 local function Clean(value)
-	return value:gsub(qualityPattern, ''):gsub('|cn[^|]-:', ''):gsub('|c%x%x%x%x%x%x%x%x', ''):gsub('|r', ''):match('^%s*(.-)%s*$')
+	return value:gsub(qualityPattern, ''):gsub('|cn[^|]-:', ''):gsub('|c%x%x%x%x%x%x%x%x', ''):gsub('|r', ''):match('^ *(.-) *$')
 end
+local function EffectName(value, locale)
+	if locale == 'ptBR' then
+		-- Brazilian Portuguese puts the slot last, e.g. "Encantamento das Raízes - Botas".
+		local effect = value:match('^Encantamento d[aeo]s? (.+) %- .+$')
+		if effect then
+			return effect
+		end
+	elseif locale == 'esES' or locale == 'esMX' then
+		local effect = value:match('^Encantar .-: *(.+)$')
+		if effect then
+			return effect
+		end
+	end
+	return value:match('^.- +– +(.+)$') or value:match('^.- +%- +(.+)$') or value
+end
+
+local function ShortWord(word)
+	return utf8sub(word, 1, 5)
+end
+
 local function Replace(value, find, replacement)
 	local parts, start, length = {}, 1, 0
 	while true do
@@ -155,9 +177,9 @@ function Text:Format(original, enchantID, rules, options)
 	local mode = options.textFormat
 	local changed = false
 	if value and not result.ruleIndex and (mode == 'NO_PREFIX' or mode == 'ABBREVIATED') and not value:find('|', 1, true) then
-		local name = value:match('^.- %-%s+(.+)$') or value
-		if mode == 'ABBREVIATED' then
-			name = name:gsub('(%a%a%a%a%a)%a+', '%1')
+		local name = EffectName(value, locale)
+		if mode == 'ABBREVIATED' and locale ~= 'zhCN' and locale ~= 'zhTW' and locale ~= 'koKR' then
+			name = name:gsub('[%a\128-\255]+', ShortWord)
 		end
 		changed = name ~= value
 		value = name
@@ -165,12 +187,12 @@ function Text:Format(original, enchantID, rules, options)
 	if result.ruleIndex or changed then
 		-- Preserve only an observed quality token, once. Never infer rank from
 		-- enchant ID, item rarity, or a replacement string.
-		value = value:gsub(qualityPattern, ''):gsub('%s+$', '')
+		value = value:gsub(qualityPattern, ''):gsub(' +$', '')
 		if showQuality and quality and value ~= '' then
 			value = value .. ' ' .. quality
 		end
 	elseif original ~= nil then
-		value = showQuality and original or original:gsub(qualityPattern, ''):gsub('%s+$', '')
+		value = showQuality and original or original:gsub(qualityPattern, ''):gsub(' +$', '')
 	end
 	if value ~= nil then
 		result.state = 'ready'

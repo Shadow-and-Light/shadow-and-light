@@ -11,7 +11,7 @@ local providers = {
 	{ major = 'LibGetEnchant-1.0', locale = 'unknown' },
 }
 local function Text(value, maximum)
-	return not E:IsSecretValue(value) and type(value) == 'string' and #value > 0 and #value <= maximum and not value:find('[%c|]') and value
+	return not E:IsSecretValue(value) and type(value) == 'string' and #value > 0 and #value <= maximum and not value:find('[%z\1-\31\127|]') and value
 end
 local function ID(value)
 	return not E:IsSecretValue(value) and type(value) == 'number' and value == value and value > 0 and value <= 9007199254740991 and value == math.floor(value) and value
@@ -111,7 +111,7 @@ function Names:ResolveLink(link, details)
 			return Unknown('tooltip-name-present')
 		end
 	end
-	if link:find('[%c]') then
+	if link:find('[%z\1-\31\127]') then
 		return Unknown('invalid-link')
 	end
 	local payload = link:match('^|c%x%x%x%x%x%x%x%x|H(item:[^|]+)|h[^|]*|h|r$') or link:match('^|H(item:[^|]+)|h[^|]*|h$') or link:match('^(item:[^|]+)$')
