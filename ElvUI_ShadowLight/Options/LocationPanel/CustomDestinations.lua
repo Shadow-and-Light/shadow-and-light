@@ -84,14 +84,13 @@ end
 
 local function CustomOrder()
 	local keys
-	return SNL:OrderList(L['SNL_LOCATION_SAVED'], 8, function()
+	return LP:TravelOrderList(L['SNL_LOCATION_SAVED'], 8, function()
 		keys = {}
 		local values = {}
 		for i, entry in ipairs(LP:CustomTravelEntries()) do
 			local key = entry.kind .. ':' .. entry.id
 			keys[i] = key
-			local label = LP:TravelOptionName(key)
-			values[i] = E.db.snl.locationPanel.travel.hidden[key] and ('|cff888888' .. label .. '|r') or label
+			values[i] = LP:TravelOrderLabel(key, LP:TravelOptionName(key))
 		end
 		return values
 	end, function(from, to)
@@ -100,6 +99,8 @@ local function CustomOrder()
 			E.db.snl.locationPanel.travel.customOrder = keys
 			LP:ForUpdateAll()
 		end
+	end, function(index)
+		LP:ToggleTravelDestination(keys[index])
 	end, function(index)
 		selected = keys[index]
 	end)

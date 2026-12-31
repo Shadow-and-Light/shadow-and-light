@@ -145,14 +145,27 @@ function LP:TravelCategoryOrder()
 	return OrderedEntries(E.db.snl.locationPanel.travel.categoryOrder, categoryOrder, categories)
 end
 
-function LP:TravelToyOrder()
-	local keys, toys = {}, {}
-	for _, item in ipairs(self.Hearthstones) do
-		if item.toy then
-			keys[#keys + 1], toys[item.id] = item.id, item.id
+local function ByName(a, b)
+	if a.sortName == b.sortName then return a.key < b.key end
+	return a.sortName < b.sortName
+end
+
+function LP:OrderTravelRows(group, rows)
+	local settings = E.db.snl.locationPanel.travel
+	local list = settings.lists[group]
+	if list.sort == 'NAME' then
+		for _, row in ipairs(rows) do
+			row.sortName = (Text(settings.labels[row.key]) or row.text):lower()
 		end
+		table.sort(rows, ByName)
+	elseif list.sort == 'CUSTOM' and #list.order > 0 then
+		local keys, available = {}, {}
+		for i, row in ipairs(rows) do
+			keys[i], available[row.key] = row.key, row
+		end
+		return OrderedEntries(list.order, keys, available)
 	end
-	return OrderedEntries(E.db.snl.locationPanel.travel.hearthstoneOrder, keys, toys)
+	return rows
 end
 
 function LP:CustomTravelEntries()
@@ -180,12 +193,12 @@ local function DestinationName(destination)
 end
 
 function LP:TravelLabel(row, favorite)
-	local config = self.db.travel
+	local config = E.db.snl.locationPanel.travel
 	local alias = Text(config.labels[row.key])
 	if alias then
 		return alias
 	end
-	local spell = row.secure.buttonType == 'spell'
+	local spell = row.secure and row.secure.buttonType == 'spell'
 	if config.nameMode == 'FULL' or (favorite and spell and config.nameMode == 'AUTO') then
 		-- A portal and a personal teleport can be pinned beside one another.
 		return row.text
@@ -291,6 +304,23 @@ function LP:SpellList(ids, list, learned, skipFlyouts)
 			AppendSpell(list, id)
 		end
 	end
+end
+
+function LP:TravelSpellIDs(group, flyouts)
+	if flyouts and flyouts[group] then return flyouts[group] end
+	if group == 'challenge' then return self.Spells.challenge end
+	return self.Spells[group][E.myfaction]
+end
+
+function LP:TravelSpellRows(group, flyouts, learned)
+	local spells = {}
+	if group == 'spells' then
+		self:SpellList(self.Spells[E.myclass], spells, learned, true)
+		self:SpellList(self.Spells.racials[E.myrace], spells, learned, true)
+	else
+		self:SpellList(self:TravelSpellIDs(group, flyouts), spells, learned)
+	end
+	return spells
 end
 
 function LP:CustomTravelList(seen, learned, pending)

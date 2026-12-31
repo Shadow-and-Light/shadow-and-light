@@ -21,7 +21,7 @@ local function TravelGroup(id, teleports, portals, paths)
 	if paths then
 		local texture = GetFlyoutTexture(id)
 		if not E:IsSecretValue(texture) and (texture == 519384 or texture == 511651) then
-			return 'challenge'
+			return 'challenge', texture == 511651
 		end
 	end
 	if teleports and ContainsCapital(id, teleports) then
@@ -71,11 +71,23 @@ function LP:GetTravelFlyouts(includeHidden)
 	end
 
 	local groups, learned = {}, {}
+	-- Read the seasonal slots first so an earlier expansion flyout cannot
+	-- claim the same spell. Keep Blizzard's slot order within each group.
+	local expansions = paths and settings.lists.challenge.sort == 'SEASON' and {}
 	for index = 1, count do
 		local id = GetFlyoutID(index)
-		local group = Integer(id, 1, 2147483647) and TravelGroup(id, teleports, portals, paths)
-		if group then
-			ReadFlyout(id, group, groups, learned)
+		if Integer(id, 1, 2147483647) then
+			local group, seasonal = TravelGroup(id, teleports, portals, paths)
+			if expansions and group == 'challenge' and not seasonal then
+				tinsert(expansions, id)
+			elseif group then
+				ReadFlyout(id, group, groups, learned)
+			end
+		end
+	end
+	if expansions then
+		for _, id in ipairs(expansions) do
+			ReadFlyout(id, 'challenge', groups, learned)
 		end
 	end
 	return groups, learned

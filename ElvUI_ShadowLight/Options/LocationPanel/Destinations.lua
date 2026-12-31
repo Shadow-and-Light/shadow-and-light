@@ -88,44 +88,58 @@ local function CategoryLabels()
 	}
 end
 
--- Items and spells contain several independently configurable sources.
--- A category switch leaves those choices alone.
-local function CategoryVisible(key)
-	local settings = Settings()
-	if key == 'engineering' then return settings.showEngineer end
-	if key == 'custom' then return settings.showCustom end
-	return not settings.hidden[key]
+-- Whole sections and submenu links use the same switches as the source toggles.
+local sourceOptions = {
+	engineering = 'showEngineer',
+	custom = 'showCustom',
+	hearthstone = 'showHearthstones',
+	challenge = 'showDungeons',
+	teleports = 'showTeleports',
+	portals = 'showPortals',
+}
+
+function LP:ToggleTravelDestination(key)
+	if not key then return end
+	local settings, option = Settings(), sourceOptions[key]
+	if option then
+		settings[option] = not settings[option]
+	else
+		settings.hidden[key] = not settings.hidden[key] or nil
+	end
+	self:ForUpdateAll()
+end
+
+function LP:TravelOrderLabel(key, name)
+	local settings, option = Settings(), sourceOptions[key]
+	name = T.PublicText(settings.labels[key]) or name
+	if FavoriteIndex(key) then
+		name = name .. ' (' .. L['SNL_LOCATION_FAVORITE'] .. ')'
+	end
+	if settings.hidden[key] or (option and not settings[option]) then
+		return '|cff888888' .. name .. '|r'
+	end
+	return name
 end
 
 local function CategoryOrder()
 	local order
-	return SNL:OrderList(L['SNL_LOCATION_ORDER'], 21, function()
+	return LP:TravelOrderList(L['SNL_LOCATION_ORDER'], 21, function()
 		local names, values = CategoryLabels(), {}
 		order = LP:TravelCategoryOrder()
 		for i, key in ipairs(order) do
-			values[i] = CategoryVisible(key) and names[key] or ('|cff888888' .. names[key] .. '|r')
+			values[i] = LP:TravelOrderLabel(key, names[key])
 		end
 		return values
 	end, function(from, to)
 		Settings().categoryOrder = order
 		Move(order, from, to)
-	end, function(index, mouse)
-		local key = order[index]
-		if mouse ~= 'RightButton' or not key then return end
-		local settings = Settings()
-		if key == 'engineering' then
-			settings.showEngineer = not settings.showEngineer
-		elseif key == 'custom' then
-			settings.showCustom = not settings.showCustom
-		else
-			settings.hidden[key] = not settings.hidden[key] or nil
-		end
-		LP:ForUpdateAll()
+	end, function(index)
+		LP:ToggleTravelDestination(order[index])
 	end)
 end
 
 local function FavoriteOrder()
-	local list = SNL:OrderList(L['SNL_LOCATION_FAVORITES'], 31, function()
+	local list = LP:TravelOrderList(L['SNL_LOCATION_FAVORITES'], 31, function()
 		local values = {}
 		for i, key in ipairs(Settings().favorites) do
 			local name = LP:TravelOptionName(key)
@@ -134,40 +148,10 @@ local function FavoriteOrder()
 		return values
 	end, function(from, to)
 		Move(Settings().favorites, from, to)
-	end, function(index, mouse)
-		if mouse == 'RightButton' then
-			SetFavorite(Settings().favorites[index], false)
-		end
+	end, function(index)
+		SetFavorite(Settings().favorites[index], false)
 	end)
 	list.hidden = function() return #Settings().favorites == 0 end
-	return list
-end
-
-local function HearthstoneOrder()
-	local order, owner
-	local list = SNL:OrderList(L['HS Toys Order'], 43, function()
-		owner = Settings().hearthstoneOrder
-		local values = {}
-		order = LP:TravelToyOrder()
-		for i, id in ipairs(order) do
-			local key = 'item:' .. id
-			local name = LP:TravelOptionName(key)
-			values[i] = Settings().hidden[key] and ('|cff888888' .. name .. '|r') or name
-		end
-		return values
-	end, function(from, to)
-		if owner == Settings().hearthstoneOrder and order[from] and order[to] then
-			Settings().hearthstoneOrder = order
-			Move(order, from, to)
-		end
-	end, function(index, mouse)
-		if mouse == 'RightButton' and order[index] then
-			local key = 'item:' .. order[index]
-			local hidden = Settings().hidden
-			hidden[key] = not hidden[key] or nil
-			LP:ForUpdateAll()
-		end
-	end)
 	return list
 end
 
@@ -211,10 +195,10 @@ local function ManageDestinations()
 			local flyouts = LP.GetTravelFlyouts and LP:GetTravelFlyouts(true)
 			AddSpells(values, LP.Spells[E.myclass])
 			AddSpells(values, LP.Spells.racials[E.myrace])
-			AddSpells(values, flyouts and flyouts.challenge or LP.Spells.challenge)
+			AddSpells(values, LP:TravelSpellIDs('challenge', flyouts))
 			if E.myclass == 'MAGE' then
-				AddSpells(values, flyouts and flyouts.teleports or LP.Spells.teleports[E.myfaction])
-				AddSpells(values, flyouts and flyouts.portals or LP.Spells.portals[E.myfaction])
+				AddSpells(values, LP:TravelSpellIDs('teleports', flyouts))
+				AddSpells(values, LP:TravelSpellIDs('portals', flyouts))
 			end
 		end
 		return values
@@ -229,7 +213,7 @@ local function Disabled(info)
 	local key = info[#info]
 	if not E.db.snl.locationPanel.enable or not config.enable then return true end
 	if key == 'showHearthstones' or key == 'showItems' then return config.hidden.items end
-	if key == 'randomHearthstone' or key == 'hearthstoneOrder' then
+	if key == 'randomHearthstone' then
 		return config.hidden.items or not config.showHearthstones or not config.showToys
 	end
 	if key == 'showSpells' or key == 'showDungeons' then return config.hidden.spells end
@@ -262,14 +246,9 @@ function LP:DestinationOptions(get, set)
 	args.showCustom = ACH:Toggle(L['SNL_LOCATION_CUSTOM'], L['SNL_LOCATION_SHOW_CUSTOM'], 9)
 	args.orderHelp = ACH:Description(L['SNL_LOCATION_ORDER_DESC'], 20)
 	args.categoryOrder = CategoryOrder()
+	args.destinationOrder = LP:DestinationOrderOptions()
 	args.manage = ManageDestinations()
 	args.favoriteHelp = ACH:Description(L['SNL_LOCATION_FAVORITES_DESC'], 30)
 	args.favorites = FavoriteOrder()
-	if LP.hasToys and #LP.Hearthstones > 1 then
-		args.hearthstones = ACH:Header(L['SNL_LOCATION_HEARTHSTONES'], 40)
-		args.randomHearthstone = ACH:Toggle(L['SNL_LOCATION_RANDOM'], L['SNL_LOCATION_RANDOM_DESC'], 41, nil, nil, 'full')
-		args.hearthstoneHelp = ACH:Description(L['SNL_LOCATION_HEARTHSTONES_DESC'], 42)
-		args.hearthstoneOrder = HearthstoneOrder()
-	end
 	return group
 end

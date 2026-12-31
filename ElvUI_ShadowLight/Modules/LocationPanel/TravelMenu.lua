@@ -187,7 +187,7 @@ function LP:ShowSpellMenu(title, spells)
 	end
 end
 
-local function AddSpellMenu(list, title, spells)
+local function AddSpellMenu(list, group, title, spells)
 	local first
 	for _, row in ipairs(spells) do
 		if not row.cooldown or LP.db.travel.cooldownMode ~= 'HIDE' then
@@ -197,6 +197,7 @@ local function AddSpellMenu(list, title, spells)
 	end
 	if not first then return end
 	tinsert(list, {
+		key = group,
 		text = title,
 		spells = spells,
 		icon = first.icon or 134400,
@@ -226,7 +227,7 @@ local function AddCategory(key, title, rows)
 	end
 end
 
-local function AddEntry(menu, list, data, submenu)
+local function AddEntry(menu, list, data, submenu, orderKey)
 	if not data.text or menu.seen[data.key] then
 		return
 	end
@@ -242,6 +243,7 @@ local function AddEntry(menu, list, data, submenu)
 		if pinned or not submenu then return end
 	end
 	local row = {
+		key = orderKey or data.key,
 		text = LP:TravelLabel(data, pinned),
 		icon = data.icon,
 		quality = data.quality,
@@ -259,11 +261,7 @@ local function AddEntry(menu, list, data, submenu)
 end
 
 local function AddHearthstone(menu)
-	local settings, priority = LP.db.travel, {}
-	for i, id in ipairs(settings.hearthstoneOrder) do
-		priority[id] = i
-	end
-	local chosen, rank, toys = nil, math.huge, {}
+	local toys, chosen = {}
 	for _, item in ipairs(LP.Hearthstones) do
 		if item.text then
 			if menu.pins[item.key] then
@@ -271,16 +269,12 @@ local function AddHearthstone(menu)
 			end
 			if item.secure.isToy then
 				tinsert(toys, item)
-				local index = priority[item.id] or math.huge
-				if not chosen or not chosen.secure.isToy or index < rank then
-					chosen, rank = item, index
-				end
 			elseif not chosen then
 				chosen = item
 			end
 		end
 	end
-	if settings.randomHearthstone and #toys > 0 then
+	if LP.db.travel.randomHearthstone and #toys > 0 then
 		-- Keep the roll stable when a category is collapsed or an item loads.
 		chosen = nil
 		for _, toy in ipairs(toys) do
@@ -291,21 +285,22 @@ local function AddHearthstone(menu)
 		end
 		chosen = chosen or toys[math.random(#toys)]
 		LP.randomToy = chosen.id
+	elseif #toys > 0 then
+		chosen = LP:OrderTravelRows('hearthstones', toys)[1]
 	end
 	if chosen then
-		AddEntry(menu, menu.items, chosen)
+		-- The selected toy can change on every open, but its position stays put.
+		AddEntry(menu, menu.items, chosen, nil, 'hearthstone')
 	end
 end
 
-local function AddSpells(menu, ids, learned, title)
-	local spells = {}
-	LP:SpellList(ids, spells, learned, not title)
+local function AddSpells(menu, group, flyouts, learned, title)
 	local rows = title and {} or menu.spells
-	for _, spell in ipairs(spells) do
+	for _, spell in ipairs(LP:TravelSpellRows(group, flyouts, learned)) do
 		AddEntry(menu, rows, spell, title)
 	end
 	if title then
-		AddSpellMenu(menu.spells, title, rows)
+		AddSpellMenu(menu.spells, group, title, LP:OrderTravelRows(group, rows))
 	end
 end
 
@@ -315,18 +310,17 @@ local function AddTravelSpells(menu, config)
 		flyouts, learned = LP:GetTravelFlyouts()
 	end
 	if config.showSpells then
-		AddSpells(menu, LP.Spells[E.myclass], learned)
-		AddSpells(menu, LP.Spells.racials[E.myrace], learned)
+		AddSpells(menu, 'spells', flyouts, learned)
 	end
 	if config.showDungeons and LP.Spells.challenge then
-		AddSpells(menu, flyouts and flyouts.challenge or LP.Spells.challenge, learned, E.Retail and L['SNL_LOCATION_PATHS'] or CHALLENGE_MODE)
+		AddSpells(menu, 'challenge', flyouts, learned, E.Retail and L['SNL_LOCATION_PATHS'] or CHALLENGE_MODE)
 	end
 	if config.showSpells and E.myclass == 'MAGE' then
 		if config.showTeleports then
-			AddSpells(menu, flyouts and flyouts.teleports or LP.Spells.teleports[E.myfaction], learned, L['Teleports'])
+			AddSpells(menu, 'teleports', flyouts, learned, L['Teleports'])
 		end
 		if config.showPortals then
-			AddSpells(menu, flyouts and flyouts.portals or LP.Spells.portals[E.myfaction], learned, L['Portals'])
+			AddSpells(menu, 'portals', flyouts, learned, L['Portals'])
 		end
 	end
 	return learned
@@ -370,7 +364,8 @@ local function BuildMenu()
 	local titles = { items = ITEMS, engineering = LP.EngineerName, spells = SPELLS, custom = L['SNL_LOCATION_CUSTOM'] }
 	for _, key in ipairs(LP:TravelCategoryOrder()) do
 		if titles[key] then
-			AddCategory(key, titles[key], menu[key])
+			local rows = key == 'custom' and menu.custom or LP:OrderTravelRows(key, menu[key])
+			AddCategory(key, titles[key], rows)
 		end
 	end
 	if LP:HasWaypointProvider(config.waypointProvider) then

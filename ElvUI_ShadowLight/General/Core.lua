@@ -136,7 +136,7 @@ function SNL:Initialize()
 		actionbar = { checkedBars = true },
 		armory = { character = { stats = { rows = true } } },
 		equip = { rules = true },
-		locationPanel = { travel = { hearthstoneOrder = true } },
+		locationPanel = { travel = { lists = true, hidden = true, labels = true, categoryOrder = true, customOrder = true, favorites = true } },
 		backgrounds = true,
 		afk = { text = true, panels = true, graphics = true },
 		dt = { currency = { ids = true, settings = true, tooltip = { ids = true } } },
