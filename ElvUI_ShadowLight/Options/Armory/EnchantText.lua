@@ -130,6 +130,13 @@ function Armory.EnchantText()
 	formatting.args.missingAnimation =
 		ACH:Select(L["SNL_ARMORY_ENCHANT_MISSING_ANIMATION"], L["SNL_ARMORY_ENCHANT_MISSING_ANIMATION_DESC"], 5, animations, nil, nil, nil, nil, MissingDisabled)
 	formatting.args.missingCycle = ACH:Range(L["SNL_ARMORY_CYCLE_TIME"], nil, 6, { min = 0.8, max = 5, step = 0.1 }, nil, nil, nil, AnimationDisabled)
+	local formats = {
+		FULL = L["SNL_ARMORY_ENCHANT_FORMAT_FULL"],
+		NO_PREFIX = L["SNL_ARMORY_ENCHANT_FORMAT_NO_PREFIX"],
+		ABBREVIATED = L["SNL_ARMORY_ENCHANT_FORMAT_ABBREVIATED"],
+	}
+	formatting.args.textFormat =
+		ACH:Select(L["SNL_ARMORY_ENCHANT_FORMAT"], L["SNL_ARMORY_ENCHANT_FORMAT_DESC"], 6.5, formats, nil, nil, nil, nil, Disabled)
 	formatting.args.showQuality = ACH:Toggle(L["SNL_ARMORY_RULES_QUALITY"], nil, 7, nil, nil, 'full', nil, nil, Disabled)
 
 	formatting.args.rulesRow = ACH:Spacer(7.5, 'full')

@@ -254,7 +254,7 @@ local function Enchant(slot, config, rules)
 					text,
 					raw and raw.state == 'ready' and raw.id,
 					rules,
-					{ enabled = config.useTextRules == true, showQuality = config.showQuality ~= false }
+					{ enabled = config.useTextRules, showQuality = config.showQuality, textFormat = config.textFormat }
 				)
 				if result.state == 'ready' then
 					return result.text

@@ -63,7 +63,7 @@ function Text:ValidateRule(rule)
 	return true
 end
 local function Clean(value)
-	return value:gsub(qualityPattern, ''):gsub('|c%x%x%x%x%x%x%x%x', ''):gsub('|r', ''):match('^%s*(.-)%s*$')
+	return value:gsub(qualityPattern, ''):gsub('|cn[^|]-:', ''):gsub('|c%x%x%x%x%x%x%x%x', ''):gsub('|r', ''):match('^%s*(.-)%s*$')
 end
 local function Replace(value, find, replacement)
 	local parts, start, length = {}, 1, 0
@@ -152,7 +152,17 @@ function Text:Format(original, enchantID, rules, options)
 			end
 		end
 	end
-	if result.ruleIndex then
+	local mode = options.textFormat
+	local changed = false
+	if value and not result.ruleIndex and (mode == 'NO_PREFIX' or mode == 'ABBREVIATED') and not value:find('|', 1, true) then
+		local name = value:match('^.- %-%s+(.+)$') or value
+		if mode == 'ABBREVIATED' then
+			name = name:gsub('(%a%a%a%a%a)%a+', '%1')
+		end
+		changed = name ~= value
+		value = name
+	end
+	if result.ruleIndex or changed then
 		-- Preserve only an observed quality token, once. Never infer rank from
 		-- enchant ID, item rarity, or a replacement string.
 		value = value:gsub(qualityPattern, ''):gsub('%s+$', '')

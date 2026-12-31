@@ -18,6 +18,7 @@ local function EnchantDefaults()
 		showMissing = false,
 		missingAnimation = 'NONE',
 		missingCycle = 2,
+		textFormat = 'NO_PREFIX',
 		useTextRules = false,
 		showQuality = true,
 		width = 200,
