@@ -182,14 +182,41 @@ local function configTable()
 		return not CoreEnabled() or DVB:GetStatus().supported
 	end)
 	actionbars.args.vehicle.args.bindings = ACH:Description(L['SNL_VEHICLE_BINDINGS'], 3)
-	actionbars.args.vehicle.args.buttonGroup = ACH:Group(L['Button Settings'], nil, 4, nil, nil, nil, function()
+	local function VehicleSettingsDisabled()
 		return VehicleDisabled() or not E.db.snl.actionbar.vehicle.enable
-	end)
+	end
+	actionbars.args.vehicle.args.buttonGroup = ACH:Group(L['Button Settings'], nil, 4, nil, nil, nil, VehicleSettingsDisabled)
 	actionbars.args.vehicle.args.buttonGroup.inline = true
 	actionbars.args.vehicle.args.buttonGroup.args.buttonSize = ACH:Range(L['Button Size'], nil, 1, { min = 12, max = 128, step = 1 })
 	actionbars.args.vehicle.args.buttonGroup.args.buttonSpacing = ACH:Range(L['Button Spacing'], nil, 2, { min = 0, max = 20, step = 1 })
 	actionbars.args.vehicle.args.buttonGroup.args.buttonsPerRow = ACH:Range(L['Buttons Per Row'], L['SNL_VEHICLE_LAYOUT_DESC'], 3, { min = 1, max = 7, step = 1 })
-	actionbars.args.vehicle.args.pending = ACH:Description(L['SNL_VEHICLE_COMBAT_PENDING'], 5, nil, nil, nil, nil, nil, nil, function()
+	local C = unpack(E.Config)
+	local function PositionDisabled()
+		return E.Masque and E.private.actionbar.masque.actionbars
+	end
+	local hotkeys = ACH:Group(L['Keybind Text'], nil, 5, nil, nil, nil, VehicleSettingsDisabled)
+	actionbars.args.vehicle.args.hotkeyTextGroup = hotkeys
+	hotkeys.inline = true
+	hotkeys.args.hotkeytext = ACH:Toggle(L['Enable'], nil, 1)
+	hotkeys.args.useHotkeyColor = ACH:Toggle(L['Custom Color'], nil, 2)
+	hotkeys.args.hotkeyColor = ACH:Color(L['COLOR'], nil, 3, nil, nil, function()
+		local c, d = E.db.snl.actionbar.vehicle.hotkeyColor, P.snl.actionbar.vehicle.hotkeyColor
+		return c.r, c.g, c.b, nil, d.r, d.g, d.b
+	end, function(_, r, g, b)
+		local c = E.db.snl.actionbar.vehicle.hotkeyColor
+		c.r, c.g, c.b = r, g, b
+		DVB:ForUpdateAll()
+	end, nil, function()
+		return not E.db.snl.actionbar.vehicle.useHotkeyColor
+	end)
+	hotkeys.args.spacer = ACH:Spacer(4, 'full')
+	hotkeys.args.hotkeyFont = ACH:SharedMediaFont(L['Font'], nil, 5)
+	hotkeys.args.hotkeyFontOutline = ACH:FontFlags(L['Font Outline'], nil, 6)
+	hotkeys.args.hotkeyFontSize = ACH:Range(L['Font Size'], nil, 7, C.Values.FontSize)
+	hotkeys.args.hotkeyTextPosition = ACH:Select(L['Position'], nil, 8, C.Values.TextPositions, nil, nil, nil, nil, PositionDisabled)
+	hotkeys.args.hotkeyTextXOffset = ACH:Range(L['X-Offset'], nil, 9, { min = -24, max = 24, step = 1 }, nil, nil, nil, PositionDisabled)
+	hotkeys.args.hotkeyTextYOffset = ACH:Range(L['Y-Offset'], nil, 10, { min = -24, max = 24, step = 1 }, nil, nil, nil, PositionDisabled)
+	actionbars.args.vehicle.args.pending = ACH:Description(L['SNL_VEHICLE_COMBAT_PENDING'], 6, nil, nil, nil, nil, nil, nil, function()
 		return not DVB:GetStatus().pending
 	end)
 

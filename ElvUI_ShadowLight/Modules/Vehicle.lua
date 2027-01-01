@@ -3,6 +3,7 @@ local GetVehicleBarIndex = C_ActionBar and C_ActionBar.GetVehicleBarIndex or Get
 local GetOverrideBarIndex = C_ActionBar and C_ActionBar.GetOverrideBarIndex or GetOverrideBarIndex
 
 local DVB = SNL.DedicatedVehicleBar
+local AB = E.ActionBars
 local waiting = false
 local PAGE_DRIVER = '[overridebar] override; [vehicleui][possessbar] vehicle; none'
 local PAGE_SNIPPET = [[
@@ -69,6 +70,33 @@ local function Number(value, default, minimum, maximum)
 	return type(value) == 'number' and value == value and value >= minimum and value <= maximum and value or default
 end
 
+function DVB:UpdateHotkeys()
+	local source = AB.handledBars.bar1
+	local enabled, font, size, flags, slug, anchor, x, y, justify, color = AB:GetHotkeyConfig(E.db.snl.actionbar.vehicle)
+	local config = {
+		hideElements = { hotkey = not enabled or not AB.db.bar1.enabled, macro = true },
+		text = {
+			hotkey = {
+				font = { font = E.Libs.LSM:Fetch('font', font), size = size, flags = flags, slug = slug },
+				position = { anchor = anchor, relAnchor = false, offsetX = x, offsetY = y },
+				justifyH = justify,
+				color = color,
+			},
+		},
+		showGrid = true,
+		clickOnDown = false,
+		handleOverlay = false,
+	}
+	for index, button in ipairs(self.bar.buttons) do
+		-- ElvUI uses the twelfth Bar 1 button for Exit. LAB only needs its binding name for the label.
+		config.keyBoundTarget = source.buttons[index == 7 and 12 or index].keyBoundTarget
+		button:UpdateConfig(config)
+	end
+	if self.bar.MasqueGroup then
+		AB:UpdateMasque(self.bar)
+	end
+end
+
 function DVB:CreateBar()
 	if self.bar then
 		return
@@ -79,20 +107,30 @@ function DVB:CreateBar()
 	bar:SetAttribute('_onstate-page', PAGE_SNIPPET)
 	bar:SetAttribute('max-page', 18)
 	bar.buttons = {}
-	local config = { hideElements = { hotkey = true, macro = true }, showGrid = true, clickOnDown = false, handleOverlay = false }
-	for index = 1, 6 do
-		local button = E.Libs.LAB:CreateButton(index, 'SNL_DedicatedVehicleBarButton' .. index, bar, config)
+	local useMasque = E.Masque and E.private.actionbar.masque.actionbars
+	if useMasque then
+		bar.MasqueGroup = E.Masque:Group('ElvUI', 'Dedicated Vehicle Bar')
+	end
+	for index = 1, 7 do
+		local name = index == 7 and 'SNL_DedicatedVehicleExitButton' or 'SNL_DedicatedVehicleBarButton' .. index
+		local button = E.Libs.LAB:CreateButton(index, name, bar)
+		button.postKeybind = AB.FixKeybindText
 		button:RegisterForClicks('LeftButtonUp')
 		button:SetAttribute('LABdisableDragNDrop', true)
 		button:SetState(0, 'empty')
+		button.MasqueSkinned = true -- Keep LAB from restoring default textures over either skin.
+		if useMasque then
+			button:AddToMasque(bar.MasqueGroup)
+		end
+		AB:StyleButton(button, nil, useMasque)
 		bar.buttons[index] = button
 	end
-	local exit = CreateFrame('Button', 'SNL_DedicatedVehicleExitButton', bar, 'SecureActionButtonTemplate,UIPanelButtonTemplate')
-	exit:RegisterForClicks('LeftButtonUp')
-	exit:SetAttribute('useOnKeyDown', false)
-	exit:SetText(_G.LEAVE_VEHICLE or L['Vehicle Exit'])
-	bar.buttons[7] = exit
-	self.bar, self.exitButton = bar, exit
+	self.bar, self.exitButton = bar, bar.buttons[7]
+	hooksecurefunc(AB, 'UpdateButtonConfig', function(_, barName)
+		if barName == 'bar1' and self.active and not InCombatLockdown() then
+			self:UpdateHotkeys()
+		end
+	end)
 	E:CreateMover(bar, 'SNL_DedicatedVehicleBarMover', L['Dedicated Vehicle Bar'], nil, nil, nil, 'ALL,ACTIONBARS,S&L')
 end
 
@@ -128,7 +166,6 @@ function DVB:ForUpdateAll()
 			for index = 1, 6 do
 				self.bar.buttons[index]:SetAttribute('action', nil)
 			end
-			self.exitButton:SetAttribute('type', nil)
 			self.exitButton:Hide()
 			self.bar:Hide()
 			E:DisableMover('SNL_DedicatedVehicleBarMover')
@@ -139,10 +176,11 @@ function DVB:ForUpdateAll()
 	local bar = self.bar
 	local maximum = math.max(18, status.vehiclePage, status.overridePage)
 	bar:SetAttribute('max-page', maximum)
-	for index = 1, 6 do
-		for page = 1, maximum do
+	for page = 1, maximum do
+		for index = 1, 6 do
 			bar.buttons[index]:SetState(page, 'action', (page - 1) * 12 + index)
 		end
+		self.exitButton:SetState(page, 'custom', AB.customExitButton)
 	end
 	local size = Number(db.buttonSize, 40, 12, 128)
 	local spacing = Number(db.buttonSpacing, 2, 0, 20)
@@ -154,12 +192,12 @@ function DVB:ForUpdateAll()
 		button:Size(size, size)
 		button:Point('TOPLEFT', bar, 'TOPLEFT', ((index - 1) % columns) * (size + spacing), -math.floor((index - 1) / columns) * (size + spacing))
 	end
-	self.exitButton:SetAttribute('type', 'leavevehicle')
+	self:UpdateHotkeys()
 	-- Secure state transitions resolve current indices in combat, then LAB's
 	-- existing _childupdate-state snippet selects these owned button states.
 	RegisterStateDriver(bar, 'page', PAGE_DRIVER)
 	RegisterStateDriver(bar, 'visibility', '[overridebar][vehicleui][possessbar] show; hide')
-	RegisterStateDriver(self.exitButton, 'visibility', '[vehicleui] show; hide')
+	RegisterStateDriver(self.exitButton, 'visibility', '[overridebar] hide; [vehicleui] show; hide')
 	self.drivers, self.active = true, true
 	E:EnableMover('SNL_DedicatedVehicleBarMover')
 end
