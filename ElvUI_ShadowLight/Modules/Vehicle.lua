@@ -107,9 +107,9 @@ function DVB:CreateBar()
 	bar:SetAttribute('_onstate-page', PAGE_SNIPPET)
 	bar:SetAttribute('max-page', 18)
 	bar.buttons = {}
-	local useMasque = E.Masque and E.private.actionbar.masque.actionbars
+	local useMasque = self.MasqueGroup and E.private.actionbar.masque.actionbars
 	if useMasque then
-		bar.MasqueGroup = E.Masque:Group('ElvUI', 'Dedicated Vehicle Bar')
+		bar.MasqueGroup = self.MasqueGroup
 	end
 	for index = 1, 7 do
 		local name = index == 7 and 'SNL_DedicatedVehicleExitButton' or 'SNL_DedicatedVehicleBarButton' .. index
@@ -205,6 +205,7 @@ end
 DVB.PositionAndSizeBar = DVB.ForUpdateAll
 DVB.UpdateButtonSettings = DVB.ForUpdateAll
 function DVB:Initialize()
+	self.MasqueGroup = E.Masque and E.Masque:Group('ElvUI', 'Dedicated Vehicle Bar')
 	self:ForUpdateAll()
 end
 
